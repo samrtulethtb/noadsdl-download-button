@@ -1,86 +1,86 @@
 // ==UserScript==
-// @name         NoAdsDL Video & MP3 Downloader – YouTube, TikTok, Instagram, X & 7 more
-// @name:ro      🔥 NoAdsDL Descărcare video și MP3 – YouTube, TikTok, Instagram, X și 7 alte ⚡ Fără reclame
-// @name:es      🔥 NoAdsDL Descarga vídeo y MP3 – YouTube, TikTok, Instagram, X y 7 más ⚡ Sin anuncios
-// @name:pt-BR   🔥 NoAdsDL Baixar vídeo e MP3 – YouTube, TikTok, Instagram, X e mais 7 ⚡ Sem anúncios
-// @name:pt      🔥 NoAdsDL Baixar vídeo e MP3 – YouTube, TikTok, Instagram, X e mais 7 ⚡ Sem anúncios
-// @name:fr      🔥 NoAdsDL Vidéo et MP3 – YouTube, TikTok, Instagram, X et 7 autres ⚡ Sans pub, sans redirection
-// @name:fr-CA   🔥 NoAdsDL Vidéo et MP3 – YouTube, TikTok, Instagram, X et 7 autres ⚡ Sans pub ni redirection
-// @name:de      🔥 NoAdsDL Video- & MP3-Download – YouTube, TikTok, Instagram, X und 7 mehr ⚡ Ohne Werbung
-// @name:it      🔥 NoAdsDL Scarica video e MP3 – YouTube, TikTok, Instagram, X e altri 7 ⚡ Senza pubblicità
-// @name:nl      🔥 NoAdsDL Video- en MP3-download – YouTube, TikTok, Instagram, X en 7 meer ⚡ Geen reclame
-// @name:ru      🔥 NoAdsDL Загрузчик видео и MP3 – YouTube, TikTok, Instagram, X и ещё 7 ⚡ Без рекламы и редиректов
-// @name:uk      🔥 NoAdsDL Завантаження відео та MP3 – YouTube, TikTok, Instagram, X і ще 7 ⚡ Без реклами
-// @name:be      🔥 NoAdsDL Загрузка відэа і MP3 – YouTube, TikTok, Instagram, X і яшчэ 7 ⚡ Без рэкламы і рэдырэктаў
-// @name:pl      🔥 NoAdsDL Pobierz wideo i MP3 – YouTube, TikTok, Instagram, X i 7 więcej ⚡ Bez reklam
-// @name:cs      🔥 NoAdsDL Stahuj videa a MP3 – YouTube, TikTok, Instagram, X a 7 dalších ⚡ Bez reklam
-// @name:sk      🔥 NoAdsDL Sťahuj videá a MP3 – YouTube, TikTok, Instagram, X a 7 ďalších ⚡ Bez reklám
-// @name:hu      🔥 NoAdsDL Videó- és MP3-letöltés – YouTube, TikTok, Instagram, X és még 7 ⚡ Reklám nélkül
-// @name:bg      🔥 NoAdsDL Видео и MP3 изтегляне – YouTube, TikTok, Instagram, X и още 7 ⚡ Без реклами
-// @name:hr      🔥 NoAdsDL Preuzmi video i MP3 – YouTube, TikTok, Instagram, X i još 7 ⚡ Bez reklama
-// @name:sr      🔥 NoAdsDL Преузми видео и MP3 – YouTube, TikTok, Instagram, X и још 7 ⚡ Без реклама и преусмеравања
-// @name:el      🔥 NoAdsDL Λήψη βίντεο και MP3 – YouTube, TikTok, Instagram, X και 7 ακόμα ⚡ Χωρίς διαφημίσεις
-// @name:tr      🔥 NoAdsDL Video ve MP3 indir – YouTube, TikTok, Instagram, X ve 7 daha ⚡ Reklamsız, yönlendirmesiz
-// @name:id      🔥 NoAdsDL Unduh video & MP3 – YouTube, TikTok, Instagram, X dan 7 lagi ⚡ Tanpa iklan & pengalihan
-// @name:vi      🔥 NoAdsDL Tải video & MP3 – YouTube, TikTok, Instagram, X và 7 nữa ⚡ Không quảng cáo
-// @name:fil     🔥 NoAdsDL Video at MP3 downloader – YouTube, TikTok, Instagram, X at 7 pa ⚡ Walang ads
-// @name:th      🔥 NoAdsDL โหลดวิดีโอและ MP3 – YouTube, TikTok, Instagram, X และอีก 7 ⚡ ไม่มีโฆษณา ไม่เปลี่ยนเส้นทาง
-// @name:ar      🔥 NoAdsDL منزّل فيديو وMP3 – YouTube, TikTok, Instagram, X و7 أخرى ⚡ بلا إعلانات ولا إعادة توجيه
-// @name:he      🔥 NoAdsDL מוריד וידאו ו-MP3 – YouTube, TikTok, Instagram, X ועוד 7 ⚡ בלי פרסומות, בלי הפניות
-// @name:ja      🔥 NoAdsDL 動画・MP3ダウンローダー – YouTube, TikTok, Instagram, X ほか7サイト ⚡ 広告なし、リダイレクトなし
-// @name:ko      🔥 NoAdsDL 동영상·MP3 다운로더 – YouTube, TikTok, Instagram, X 외 7곳 ⚡ 광고 없음, 리디렉션 없음
-// @name:zh-CN   🔥 NoAdsDL 视频和 MP3 下载器 – YouTube, TikTok, Instagram, X 及另外7个网站 ⚡ 无广告，无跳转
-// @name:zh-TW   🔥 NoAdsDL 影片和 MP3 下載器 – YouTube, TikTok, Instagram, X 及另外7個網站 ⚡ 無廣告，無跳轉
-// @name:sv      🔥 NoAdsDL Video- och MP3-hämtning – YouTube, TikTok, Instagram, X och 7 till ⚡ Utan reklam
-// @name:da      🔥 NoAdsDL Video- og MP3-download – YouTube, TikTok, Instagram, X og 7 flere ⚡ Uden reklamer
-// @name:fi      🔥 NoAdsDL Video- ja MP3-lataus – YouTube, TikTok, Instagram, X ja 7 muuta ⚡ Ei mainoksia
-// @name:nb      🔥 NoAdsDL Video- og MP3-nedlasting – YouTube, TikTok, Instagram, X og 7 flere ⚡ Uten reklame
-// @name:ka      🔥 NoAdsDL ვიდეო და MP3 – YouTube, TikTok, Instagram, X და კიდევ 7 ⚡ რეკლამის გარეშე
-// @name:eo      🔥 NoAdsDL Videoj kaj MP3 – YouTube, TikTok, Instagram, X kaj 7 pliaj ⚡ Sen reklamoj
-// @name:mr      🔥 NoAdsDL व्हिडिओ आणि MP3 डाउनलोडर – YouTube, TikTok, Instagram, X आणि 7 ⚡ जाहिराती नाहीत
-// @name:ne      🔥 NoAdsDL भिडियो र MP3 डाउनलोडर – YouTube, TikTok, Instagram, X र 7 ⚡ विज्ञापन, पुनर्निर्देशन छैन
+// @name         Free All-in-One Video & MP3 Downloader – YouTube, TikTok, Instagram, X & More
+// @name:ro      🔥 Descărcător gratuit video și MP3 – YouTube, TikTok, Instagram, X și altele ⚡ 1080p, fără reclame
+// @name:es      🔥 Descargador gratis de vídeo y MP3 – YouTube, TikTok, Instagram, X y más ⚡ 1080p, sin anuncios
+// @name:pt-BR   🔥 Baixador grátis de vídeo e MP3 – YouTube, TikTok, Instagram, X e mais ⚡ 1080p, sem anúncios
+// @name:pt      🔥 Descarregador grátis de vídeo e MP3 – YouTube, TikTok, Instagram, X e mais ⚡ 1080p, sem anúncios
+// @name:fr      🔥 Téléchargeur gratuit vidéo et MP3 – YouTube, TikTok, Instagram, X et plus ⚡ 1080p, sans pub
+// @name:fr-CA   🔥 Téléchargeur gratuit vidéo et MP3 – YouTube, TikTok, Instagram, X et plus ⚡ 1080p, sans pub
+// @name:de      🔥 Kostenloser Video- & MP3-Downloader – YouTube, TikTok, Instagram, X & mehr ⚡ 1080p, ohne Werbung
+// @name:it      🔥 Scarica video e MP3 gratis – YouTube, TikTok, Instagram, X e altri ⚡ 1080p, senza pubblicità
+// @name:nl      🔥 Gratis video- en MP3-downloader – YouTube, TikTok, Instagram, X en meer ⚡ 1080p, geen reclame
+// @name:ru      🔥 Бесплатный загрузчик видео и MP3 – YouTube, TikTok, Instagram, X и другие ⚡ 1080p, без рекламы
+// @name:uk      🔥 Безкоштовний завантажувач відео й MP3 – YouTube, TikTok, Instagram, X і ще ⚡ 1080p, без реклами
+// @name:be      🔥 Бясплатны загрузнік відэа і MP3 – YouTube, TikTok, Instagram, X і іншыя ⚡ 1080p, без рэкламы
+// @name:pl      🔥 Darmowy pobieracz wideo i MP3 – YouTube, TikTok, Instagram, X i inne ⚡ 1080p, bez reklam
+// @name:cs      🔥 Stahování videí a MP3 zdarma – YouTube, TikTok, Instagram, X a další ⚡ 1080p, bez reklam
+// @name:sk      🔥 Sťahovanie videí a MP3 zadarmo – YouTube, TikTok, Instagram, X a ďalšie ⚡ 1080p, bez reklám
+// @name:hu      🔥 Ingyenes videó- és MP3-letöltő – YouTube, TikTok, Instagram, X és más ⚡ 1080p, reklámok nélkül
+// @name:bg      🔥 Безплатно изтегляне на видео и MP3 – YouTube, TikTok, Instagram, X и още ⚡ 1080p, без реклами
+// @name:hr      🔥 Besplatno preuzimanje videa i MP3 – YouTube, TikTok, Instagram, X i više ⚡ 1080p, bez reklama
+// @name:sr      🔥 Бесплатно преузимање видеа и MP3 – YouTube, TikTok, Instagram, X и више ⚡ 1080p, без реклама
+// @name:el      🔥 Δωρεάν λήψη βίντεο και MP3 – YouTube, TikTok, Instagram, X και άλλα ⚡ 1080p, χωρίς διαφημίσεις
+// @name:tr      🔥 Ücretsiz video ve MP3 indirici – YouTube, TikTok, Instagram, X ve daha fazlası ⚡ 1080p, reklamsız
+// @name:id      🔥 Pengunduh video & MP3 gratis – YouTube, TikTok, Instagram, X & lainnya ⚡ 1080p, tanpa iklan
+// @name:vi      🔥 Tải video & MP3 miễn phí – YouTube, TikTok, Instagram, X và nhiều hơn ⚡ 1080p, không quảng cáo
+// @name:fil     🔥 Libreng video at MP3 downloader – YouTube, TikTok, Instagram, X at iba pa ⚡ 1080p, walang ads
+// @name:th      🔥 โหลดวิดีโอและ MP3 ฟรี – YouTube, TikTok, Instagram, X และอื่น ๆ ⚡ 1080p ไม่มีโฆษณา
+// @name:ar      🔥 منزّل فيديو وMP3 مجاني – YouTube وTikTok وInstagram وX والمزيد ⚡ 1080p بلا إعلانات
+// @name:he      🔥 מוריד וידאו ו-MP3 חינם – YouTube, TikTok, Instagram, X ועוד ⚡ 1080p, בלי פרסומות
+// @name:ja      🔥 無料の動画・MP3ダウンローダー – YouTube, TikTok, Instagram, X ほか ⚡ 1080p、広告なし
+// @name:ko      🔥 무료 동영상·MP3 다운로더 – YouTube, TikTok, Instagram, X 외 ⚡ 1080p, 광고 없음
+// @name:zh-CN   🔥 免费视频和 MP3 下载器 – YouTube, TikTok, Instagram, X 等 ⚡ 1080p，无广告
+// @name:zh-TW   🔥 免費影片和 MP3 下載器 – YouTube, TikTok, Instagram, X 等 ⚡ 1080p，無廣告
+// @name:sv      🔥 Gratis video- och MP3-hämtare – YouTube, TikTok, Instagram, X med mera ⚡ 1080p, utan reklam
+// @name:da      🔥 Gratis video- og MP3-downloader – YouTube, TikTok, Instagram, X og mere ⚡ 1080p, uden reklamer
+// @name:fi      🔥 Ilmainen video- ja MP3-lataaja – YouTube, TikTok, Instagram, X ja muut ⚡ 1080p, ei mainoksia
+// @name:nb      🔥 Gratis video- og MP3-nedlaster – YouTube, TikTok, Instagram, X og mer ⚡ 1080p, uten reklame
+// @name:ka      🔥 უფასო ვიდეო და MP3 ჩამომტვირთველი – YouTube, TikTok, Instagram, X და სხვა ⚡ 1080p, რეკლამის გარეშე
+// @name:eo      🔥 Senpaga elŝutilo de videoj kaj MP3 – YouTube, TikTok, Instagram, X kaj pli ⚡ 1080p, sen reklamoj
+// @name:mr      🔥 मोफत व्हिडिओ आणि MP3 डाउनलोडर – YouTube, TikTok, Instagram, X आणि अधिक ⚡ 1080p, जाहिराती नाहीत
+// @name:ne      🔥 निःशुल्क भिडियो र MP3 डाउनलोडर – YouTube, TikTok, Instagram, X र थप ⚡ 1080p, विज्ञापन छैन
 // @namespace    https://noadsdl.com/
-// @version      1.0.0
-// @description  ⚡ Download videos & MP3 right on the page in 2 clicks: no ads, no redirects, no converter sites, no popups. Pick a real MP4 quality or MP3 with its file size, watch live progress, done. Works on YouTube, TikTok, Instagram, X/Twitter, Facebook, Reddit, OK.ru, Odysee, SoundCloud, Bandcamp, Mixcloud. Free; bigger files and 4K need a Supporter pass.
-// @description:ro ⚡ Descarcă video și MP3 direct pe pagină, în 2 clicuri: fără reclame, fără redirecturi, fără site-uri de conversie, fără popup-uri. Alege o calitate MP4 reală sau MP3 cu mărimea fișierului, urmărește progresul live, gata. Merge pe YouTube, TikTok, Instagram, X/Twitter, Facebook, Reddit, OK.ru, Odysee, SoundCloud, Bandcamp, Mixcloud. Gratuit; fișierele mari și 4K cer un pass Supporter.
-// @description:es ⚡ Descarga vídeos y MP3 en la propia página con 2 clics: sin anuncios, sin redirecciones, sin webs de conversión, sin ventanas emergentes. Elige una calidad MP4 real o MP3 con su tamaño, mira el progreso en directo y listo. Funciona en YouTube, TikTok, Instagram, X/Twitter, Facebook, Reddit, OK.ru, Odysee, SoundCloud, Bandcamp, Mixcloud. Gratis; los archivos grandes y el 4K requieren un pase Supporter.
-// @description:pt-BR ⚡ Baixe vídeos e MP3 na própria página com 2 cliques: sem anúncios, sem redirecionamentos, sem sites conversores, sem pop-ups. Escolha uma qualidade MP4 real ou MP3 com o tamanho do arquivo, acompanhe o progresso ao vivo e pronto. Funciona em YouTube, TikTok, Instagram, X/Twitter, Facebook, Reddit, OK.ru, Odysee, SoundCloud, Bandcamp, Mixcloud. Grátis; arquivos maiores e 4K exigem um passe Supporter.
-// @description:pt ⚡ Descarregue vídeos e MP3 na própria página com 2 cliques: sem anúncios, sem redirecionamentos, sem sites conversores, sem pop-ups. Escolha uma qualidade MP4 real ou MP3 com o tamanho do ficheiro, acompanhe o progresso em direto e pronto. Funciona em YouTube, TikTok, Instagram, X/Twitter, Facebook, Reddit, OK.ru, Odysee, SoundCloud, Bandcamp, Mixcloud. Grátis; ficheiros maiores e 4K exigem um passe Supporter.
-// @description:fr ⚡ Téléchargez vidéos et MP3 sur la page même en 2 clics : sans pub, sans redirection, sans site de conversion, sans pop-up. Choisissez une vraie qualité MP4 ou un MP3 avec sa taille, suivez la progression en direct, c’est fait. Fonctionne sur YouTube, TikTok, Instagram, X/Twitter, Facebook, Reddit, OK.ru, Odysee, SoundCloud, Bandcamp, Mixcloud. Gratuit ; les gros fichiers et la 4K demandent un pass Supporter.
-// @description:fr-CA ⚡ Téléchargez des vidéos et des MP3 sur la page même en 2 clics : sans pub, sans redirection, sans site de conversion, sans pop-up. Choisissez une vraie qualité MP4 ou un MP3 avec sa taille, suivez la progression en direct, c’est fait. Fonctionne sur YouTube, TikTok, Instagram, X/Twitter, Facebook, Reddit, OK.ru, Odysee, SoundCloud, Bandcamp, Mixcloud. Gratuit ; les gros fichiers et la 4K demandent un passe Supporter.
-// @description:de ⚡ Videos und MP3 direkt auf der Seite in 2 Klicks laden: keine Werbung, keine Weiterleitungen, keine Konverter-Seiten, keine Pop-ups. Echte MP4-Qualität oder MP3 samt Dateigröße wählen, Live-Fortschritt sehen, fertig. Funktioniert auf YouTube, TikTok, Instagram, X/Twitter, Facebook, Reddit, OK.ru, Odysee, SoundCloud, Bandcamp, Mixcloud. Kostenlos; größere Dateien und 4K brauchen einen Supporter-Pass.
-// @description:it ⚡ Scarica video e MP3 direttamente nella pagina in 2 clic: niente pubblicità, niente redirect, niente siti di conversione, niente popup. Scegli una vera qualità MP4 o un MP3 con le sue dimensioni, guarda l’avanzamento dal vivo, fatto. Funziona su YouTube, TikTok, Instagram, X/Twitter, Facebook, Reddit, OK.ru, Odysee, SoundCloud, Bandcamp, Mixcloud. Gratis; file più grandi e 4K richiedono un pass Supporter.
-// @description:nl ⚡ Download video’s en MP3 direct op de pagina in 2 klikken: geen reclame, geen omleidingen, geen conversiesites, geen pop-ups. Kies een echte MP4-kwaliteit of MP3 met bestandsgrootte, volg de voortgang live, klaar. Werkt op YouTube, TikTok, Instagram, X/Twitter, Facebook, Reddit, OK.ru, Odysee, SoundCloud, Bandcamp, Mixcloud. Gratis; grotere bestanden en 4K vragen een Supporter-pas.
-// @description:ru ⚡ Скачивайте видео и MP3 прямо на странице в 2 клика: без рекламы, без переадресаций, без сайтов-конвертеров, без всплывающих окон. Выберите реальное качество MP4 или MP3 с размером файла, следите за прогрессом в реальном времени — и готово. Работает на YouTube, TikTok, Instagram, X/Twitter, Facebook, Reddit, OK.ru, Odysee, SoundCloud, Bandcamp, Mixcloud. Бесплатно; большие файлы и 4K — по пропуску Supporter.
-// @description:uk ⚡ Завантажуйте відео та MP3 просто на сторінці за 2 кліки: без реклами, без переадресацій, без сайтів-конвертерів, без спливних вікон. Оберіть справжню якість MP4 або MP3 з розміром файлу, стежте за прогресом наживо — і готово. Працює на YouTube, TikTok, Instagram, X/Twitter, Facebook, Reddit, OK.ru, Odysee, SoundCloud, Bandcamp, Mixcloud. Безкоштовно; великі файли та 4K — за пропуском Supporter.
-// @description:be ⚡ Спампоўвайце відэа і MP3 прама на старонцы ў 2 клікі: без рэкламы, без перанакіраванняў, без сайтаў-канвертараў, без усплывальных вокнаў. Абярыце сапраўдную якасць MP4 або MP3 з памерам файла, сачыце за прагрэсам у рэальным часе — і гатова. Працуе на YouTube, TikTok, Instagram, X/Twitter, Facebook, Reddit, OK.ru, Odysee, SoundCloud, Bandcamp, Mixcloud. Бясплатна; вялікія файлы і 4K — з пропускам Supporter.
-// @description:pl ⚡ Pobieraj wideo i MP3 prosto ze strony w 2 kliknięcia: bez reklam, bez przekierowań, bez stron-konwerterów, bez wyskakujących okien. Wybierz prawdziwą jakość MP4 lub MP3 z rozmiarem pliku, śledź postęp na żywo i gotowe. Działa na YouTube, TikTok, Instagram, X/Twitter, Facebook, Reddit, OK.ru, Odysee, SoundCloud, Bandcamp, Mixcloud. Za darmo; większe pliki i 4K wymagają przepustki Supporter.
-// @description:cs ⚡ Stahujte videa a MP3 přímo na stránce ve 2 klicích: bez reklam, bez přesměrování, bez konvertorů, bez vyskakovacích oken. Vyberte skutečnou kvalitu MP4 nebo MP3 s velikostí souboru, sledujte průběh živě a hotovo. Funguje na YouTube, TikTok, Instagram, X/Twitter, Facebook, Reddit, OK.ru, Odysee, SoundCloud, Bandcamp, Mixcloud. Zdarma; větší soubory a 4K vyžadují permanentku Supporter.
-// @description:sk ⚡ Sťahujte videá a MP3 priamo na stránke v 2 kliknutiach: bez reklám, bez presmerovaní, bez konvertorov, bez vyskakovacích okien. Vyberte skutočnú kvalitu MP4 alebo MP3 s veľkosťou súboru, sledujte priebeh naživo a hotovo. Funguje na YouTube, TikTok, Instagram, X/Twitter, Facebook, Reddit, OK.ru, Odysee, SoundCloud, Bandcamp, Mixcloud. Zadarmo; väčšie súbory a 4K vyžadujú permanentku Supporter.
-// @description:hu ⚡ Tölts le videót és MP3-at közvetlenül az oldalon, 2 kattintással: se reklám, se átirányítás, se konverteroldal, se felugró ablak. Válassz valódi MP4-minőséget vagy MP3-at fájlmérettel, kövesd élőben a folyamatot, kész. Működik: YouTube, TikTok, Instagram, X/Twitter, Facebook, Reddit, OK.ru, Odysee, SoundCloud, Bandcamp, Mixcloud. Ingyenes; a nagyobb fájlokhoz és a 4K-hoz Supporter-bérlet kell.
-// @description:bg ⚡ Изтегляйте видео и MP3 направо на страницата с 2 клика: без реклами, без пренасочвания, без сайтове за конвертиране, без изскачащи прозорци. Изберете истинско качество MP4 или MP3 с размера на файла, следете напредъка на живо и готово. Работи в YouTube, TikTok, Instagram, X/Twitter, Facebook, Reddit, OK.ru, Odysee, SoundCloud, Bandcamp, Mixcloud. Безплатно; по-големите файлове и 4K изискват карта Supporter.
-// @description:hr ⚡ Preuzmite video i MP3 izravno na stranici u 2 klika: bez reklama, bez preusmjeravanja, bez stranica za pretvorbu, bez skočnih prozora. Odaberite pravu MP4 kvalitetu ili MP3 s veličinom datoteke, pratite napredak uživo i gotovo. Radi na YouTube, TikTok, Instagram, X/Twitter, Facebook, Reddit, OK.ru, Odysee, SoundCloud, Bandcamp, Mixcloud. Besplatno; veće datoteke i 4K traže Supporter propusnicu.
-// @description:sr ⚡ Преузмите видео и MP3 директно на страници у 2 клика: без реклама, без преусмеравања, без сајтова за конвертовање, без искачућих прозора. Изаберите праву MP4 квалитет или MP3 са величином фајла, пратите напредак уживо и готово. Ради на YouTube, TikTok, Instagram, X/Twitter, Facebook, Reddit, OK.ru, Odysee, SoundCloud, Bandcamp, Mixcloud. Бесплатно; веће датотеке и 4K траже Supporter пропусницу.
-// @description:el ⚡ Κατεβάστε βίντεο και MP3 ακριβώς στη σελίδα με 2 κλικ: χωρίς διαφημίσεις, χωρίς ανακατευθύνσεις, χωρίς sites μετατροπής, χωρίς αναδυόμενα. Διαλέξτε πραγματική ποιότητα MP4 ή MP3 με το μέγεθος αρχείου, παρακολουθήστε την πρόοδο ζωντανά και έτοιμο. Λειτουργεί σε YouTube, TikTok, Instagram, X/Twitter, Facebook, Reddit, OK.ru, Odysee, SoundCloud, Bandcamp, Mixcloud. Δωρεάν· τα μεγαλύτερα αρχεία και το 4K θέλουν πάσο Supporter.
-// @description:tr ⚡ Videoları ve MP3’leri sayfadan ayrılmadan 2 tıkla indirin: reklam yok, yönlendirme yok, dönüştürücü site yok, açılır pencere yok. Gerçek MP4 kalitesini veya dosya boyutuyla MP3’ü seçin, ilerlemeyi canlı izleyin, bitti. YouTube, TikTok, Instagram, X/Twitter, Facebook, Reddit, OK.ru, Odysee, SoundCloud, Bandcamp, Mixcloud üzerinde çalışır. Ücretsiz; büyük dosyalar ve 4K için Supporter pası gerekir.
-// @description:id ⚡ Unduh video & MP3 langsung di halaman dalam 2 klik: tanpa iklan, tanpa pengalihan, tanpa situs konverter, tanpa pop-up. Pilih kualitas MP4 asli atau MP3 beserta ukuran file, pantau progres langsung, selesai. Berfungsi di YouTube, TikTok, Instagram, X/Twitter, Facebook, Reddit, OK.ru, Odysee, SoundCloud, Bandcamp, Mixcloud. Gratis; file lebih besar dan 4K butuh pass Supporter.
-// @description:vi ⚡ Tải video & MP3 ngay trên trang chỉ với 2 cú nhấp: không quảng cáo, không chuyển hướng, không trang chuyển đổi, không cửa sổ bật lên. Chọn chất lượng MP4 thật hoặc MP3 kèm dung lượng tệp, xem tiến trình trực tiếp là xong. Hoạt động trên YouTube, TikTok, Instagram, X/Twitter, Facebook, Reddit, OK.ru, Odysee, SoundCloud, Bandcamp, Mixcloud. Miễn phí; tệp lớn hơn và 4K cần thẻ Supporter.
-// @description:fil ⚡ Mag-download ng video at MP3 mismo sa page sa 2 click: walang ads, walang redirect, walang converter site, walang popup. Pumili ng totoong MP4 na kalidad o MP3 kasama ang laki ng file, panoorin ang progreso nang live, tapos na. Gumagana sa YouTube, TikTok, Instagram, X/Twitter, Facebook, Reddit, OK.ru, Odysee, SoundCloud, Bandcamp, Mixcloud. Libre; kailangan ng Supporter pass para sa mas malalaking file at 4K.
-// @description:th ⚡ ดาวน์โหลดวิดีโอและ MP3 บนหน้าเว็บใน 2 คลิก: ไม่มีโฆษณา ไม่เปลี่ยนเส้นทาง ไม่มีเว็บแปลงไฟล์ ไม่มีป๊อปอัป เลือกคุณภาพ MP4 จริงหรือ MP3 พร้อมขนาดไฟล์ ดูความคืบหน้าสด ๆ เสร็จเลย ใช้ได้บน YouTube, TikTok, Instagram, X/Twitter, Facebook, Reddit, OK.ru, Odysee, SoundCloud, Bandcamp, Mixcloud ฟรี ส่วนไฟล์ใหญ่และ 4K ต้องมีพาส Supporter
-// @description:ar ⚡ نزّل الفيديو وMP3 على الصفحة نفسها بنقرتين: بلا إعلانات، بلا إعادة توجيه، بلا مواقع تحويل، بلا نوافذ منبثقة. اختر جودة MP4 حقيقية أو MP3 مع حجم الملف وتابع التقدّم مباشرة. يعمل على YouTube, TikTok, Instagram, X/Twitter, Facebook, Reddit, OK.ru, Odysee, SoundCloud, Bandcamp, Mixcloud. مجاني؛ الملفات الأكبر وجودة 4K تتطلبان تذكرة Supporter.
-// @description:he ⚡ הורידו וידאו ו-MP3 ישירות בדף בשתי לחיצות: בלי פרסומות, בלי הפניות, בלי אתרי המרה, בלי חלונות קופצים. בחרו איכות MP4 אמיתית או MP3 עם גודל הקובץ, עקבו אחרי ההתקדמות בזמן אמת וזהו. עובד ב-YouTube, TikTok, Instagram, X/Twitter, Facebook, Reddit, OK.ru, Odysee, SoundCloud, Bandcamp, Mixcloud. בחינם; קבצים גדולים יותר ו-4K דורשים כרטיס Supporter.
-// @description:ja ⚡ ページ上で2クリックするだけで動画とMP3をダウンロード：広告なし、リダイレクトなし、変換サイトなし、ポップアップなし。ファイルサイズ付きの本物のMP4画質かMP3を選び、進行状況をリアルタイムで確認するだけ。対応サイト：YouTube, TikTok, Instagram, X/Twitter, Facebook, Reddit, OK.ru, Odysee, SoundCloud, Bandcamp, Mixcloud。無料。大きなファイルと4KにはSupporterパスが必要です。
-// @description:ko ⚡ 페이지에서 클릭 2번으로 동영상과 MP3를 바로 다운로드: 광고, 리디렉션, 변환 사이트, 팝업 없음. 파일 크기와 함께 실제 MP4 화질 또는 MP3를 고르고 실시간 진행률을 확인하면 끝. 지원 사이트: YouTube, TikTok, Instagram, X/Twitter, Facebook, Reddit, OK.ru, Odysee, SoundCloud, Bandcamp, Mixcloud. 무료이며, 큰 파일과 4K는 Supporter 패스가 필요합니다.
-// @description:zh-CN ⚡ 在页面上点两下即可下载视频和 MP3：无广告、无跳转、无转换网站、无弹窗。选择带文件大小的真实 MP4 画质或 MP3，实时查看进度，完成。支持 YouTube, TikTok, Instagram, X/Twitter, Facebook, Reddit, OK.ru, Odysee, SoundCloud, Bandcamp, Mixcloud。免费；更大的文件和 4K 需要 Supporter 通行证。
-// @description:zh-TW ⚡ 在頁面上點兩下即可下載影片和 MP3：無廣告、無跳轉、無轉檔網站、無彈出視窗。選擇附檔案大小的真實 MP4 畫質或 MP3，即時查看進度，完成。支援 YouTube, TikTok, Instagram, X/Twitter, Facebook, Reddit, OK.ru, Odysee, SoundCloud, Bandcamp, Mixcloud。免費；較大的檔案和 4K 需要 Supporter 通行證。
-// @description:sv ⚡ Ladda ner videor och MP3 direkt på sidan med 2 klick: ingen reklam, inga omdirigeringar, inga konverteringssajter, inga popup-fönster. Välj en verklig MP4-kvalitet eller MP3 med filstorlek, följ förloppet live, klart. Fungerar på YouTube, TikTok, Instagram, X/Twitter, Facebook, Reddit, OK.ru, Odysee, SoundCloud, Bandcamp, Mixcloud. Gratis; större filer och 4K kräver ett Supporter-pass.
-// @description:da ⚡ Download video og MP3 direkte på siden med 2 klik: ingen reklamer, ingen omdirigeringer, ingen konverteringssites, ingen pop-ups. Vælg en ægte MP4-kvalitet eller MP3 med filstørrelse, følg fremskridtet live, færdig. Virker på YouTube, TikTok, Instagram, X/Twitter, Facebook, Reddit, OK.ru, Odysee, SoundCloud, Bandcamp, Mixcloud. Gratis; større filer og 4K kræver et Supporter-pas.
-// @description:fi ⚡ Lataa videot ja MP3:t suoraan sivulla kahdella klikkauksella: ei mainoksia, ei uudelleenohjauksia, ei muunnossivustoja, ei ponnahdusikkunoita. Valitse todellinen MP4-laatu tai MP3 tiedostokoon kanssa, seuraa edistymistä livenä, valmista. Toimii: YouTube, TikTok, Instagram, X/Twitter, Facebook, Reddit, OK.ru, Odysee, SoundCloud, Bandcamp, Mixcloud. Ilmainen; isommat tiedostot ja 4K vaativat Supporter-passin.
-// @description:nb ⚡ Last ned videoer og MP3 rett på siden med 2 klikk: ingen reklame, ingen omdirigeringer, ingen konverteringssider, ingen popup-vinduer. Velg en ekte MP4-kvalitet eller MP3 med filstørrelse, følg fremdriften live, ferdig. Fungerer på YouTube, TikTok, Instagram, X/Twitter, Facebook, Reddit, OK.ru, Odysee, SoundCloud, Bandcamp, Mixcloud. Gratis; større filer og 4K krever et Supporter-pass.
-// @description:ka ⚡ ჩამოტვირთეთ ვიდეო და MP3 პირდაპირ გვერდზე 2 დაწკაპუნებით: რეკლამის, გადამისამართების, კონვერტაციის საიტებისა და ამომხტარი ფანჯრების გარეშე. აირჩიეთ ნამდვილი MP4 ხარისხი ან MP3 ფაილის ზომით, თვალი ადევნეთ პროგრესს ცოცხლად და მზადაა. მუშაობს: YouTube, TikTok, Instagram, X/Twitter, Facebook, Reddit, OK.ru, Odysee, SoundCloud, Bandcamp, Mixcloud. უფასოა; დიდი ფაილები და 4K საჭიროებს Supporter-ის საშვს.
-// @description:eo ⚡ Elŝutu videojn kaj MP3-ojn rekte sur la paĝo per 2 alklakoj: sen reklamoj, sen alidirektoj, sen konvertaj retejoj, sen ŝprucfenestroj. Elektu veran MP4-kvaliton aŭ MP3 kun dosiergrando, sekvu la progreson vive, finite. Funkcias en YouTube, TikTok, Instagram, X/Twitter, Facebook, Reddit, OK.ru, Odysee, SoundCloud, Bandcamp, Mixcloud. Senpage; pli grandaj dosieroj kaj 4K postulas Supporter-enirpermesilon.
-// @description:mr ⚡ पेजवरच २ क्लिकमध्ये व्हिडिओ आणि MP3 डाउनलोड करा: जाहिराती नाहीत, रीडायरेक्ट नाहीत, कन्व्हर्टर साइट नाहीत, पॉपअप नाहीत. फाइल साइजसह खरी MP4 क्वालिटी किंवा MP3 निवडा, प्रगती लाइव्ह पाहा, झाले. YouTube, TikTok, Instagram, X/Twitter, Facebook, Reddit, OK.ru, Odysee, SoundCloud, Bandcamp, Mixcloud वर चालते. मोफत; मोठ्या फाइल्स आणि 4K साठी Supporter पास लागतो.
-// @description:ne ⚡ पेजमै २ क्लिकमा भिडियो र MP3 डाउनलोड गर्नुहोस्: विज्ञापन छैन, रिडाइरेक्ट छैन, कन्भर्टर साइट छैन, पपअप छैन। फाइलको साइजसहित वास्तविक MP4 क्वालिटी वा MP3 रोज्नुहोस्, प्रगति लाइभ हेर्नुहोस्, सकियो। YouTube, TikTok, Instagram, X/Twitter, Facebook, Reddit, OK.ru, Odysee, SoundCloud, Bandcamp, Mixcloud मा चल्छ। निःशुल्क; ठूला फाइल र 4K का लागि Supporter पास चाहिन्छ।
+// @version      1.0.1
+// @description  ⚡ Free 1080p MP4 & 320kbps MP3 downloader right on the page in 2 clicks — no ads, no popups, no converter sites, no redirects. Hover any video or feed clip for real qualities, file sizes & live progress. Works on YouTube (videos & Shorts), TikTok, Instagram, X/Twitter, Facebook, Reddit, SoundCloud, OK.ru, Odysee, Bandcamp & Mixcloud via NoAdsDL. Free up to 1080p (500MB video / 100MB MP3); 2K/4K & larger files need a Supporter pass.
+// @description:ro ⚡ Descărcător gratuit MP4 1080p și MP3 320 kbps direct pe pagină, în 2 clicuri — fără reclame, fără popup-uri, fără site-uri de conversie, fără redirecturi. Treci cu mouse-ul peste un video: calități reale, mărimi, progres live. Merge pe YouTube (video și Shorts), TikTok, Instagram, X/Twitter, Facebook, Reddit, SoundCloud, OK.ru, Odysee, Bandcamp și Mixcloud prin NoAdsDL. Gratuit până la 1080p (500 MB video / 100 MB MP3); 2K/4K și fișierele mai mari cer un pass Supporter.
+// @description:es ⚡ Descargador gratis de MP4 1080p y MP3 320 kbps en la propia página, con 2 clics — sin anuncios, sin ventanas emergentes, sin webs de conversión, sin redirecciones. Pasa el ratón sobre un vídeo: calidades reales, tamaños y progreso en directo. Funciona en YouTube (vídeos y Shorts), TikTok, Instagram, X/Twitter, Facebook, Reddit, SoundCloud, OK.ru, Odysee, Bandcamp y Mixcloud con NoAdsDL. Gratis hasta 1080p (500 MB vídeo / 100 MB MP3); 2K/4K y archivos mayores requieren un pase Supporter.
+// @description:pt-BR ⚡ Baixador grátis de MP4 1080p e MP3 320 kbps na própria página, com 2 cliques — sem anúncios, sem pop-ups, sem sites conversores, sem redirecionamentos. Passe o mouse sobre um vídeo: qualidades reais, tamanhos e progresso ao vivo. Funciona no YouTube (vídeos e Shorts), TikTok, Instagram, X/Twitter, Facebook, Reddit, SoundCloud, OK.ru, Odysee, Bandcamp e Mixcloud via NoAdsDL. Grátis até 1080p (500 MB de vídeo / 100 MB de MP3); 2K/4K e arquivos maiores exigem um passe Supporter.
+// @description:pt ⚡ Descarregador grátis de MP4 1080p e MP3 320 kbps na própria página, com 2 cliques — sem anúncios, sem pop-ups, sem sites conversores, sem redirecionamentos. Passe o rato sobre um vídeo: qualidades reais, tamanhos e progresso em direto. Funciona no YouTube (vídeos e Shorts), TikTok, Instagram, X/Twitter, Facebook, Reddit, SoundCloud, OK.ru, Odysee, Bandcamp e Mixcloud através do NoAdsDL. Grátis até 1080p (500 MB de vídeo / 100 MB de MP3); 2K/4K e ficheiros maiores exigem um passe Supporter.
+// @description:fr ⚡ Téléchargeur gratuit de MP4 1080p et MP3 320 kbps sur la page même, en 2 clics — sans pub, sans pop-up, sans site de conversion, sans redirection. Survolez une vidéo : vraies qualités, tailles et progression en direct. Fonctionne sur YouTube (vidéos et Shorts), TikTok, Instagram, X/Twitter, Facebook, Reddit, SoundCloud, OK.ru, Odysee, Bandcamp et Mixcloud via NoAdsDL. Gratuit jusqu’à 1080p (500 Mo vidéo / 100 Mo MP3) ; la 2K/4K et les fichiers plus gros demandent un pass Supporter.
+// @description:fr-CA ⚡ Téléchargeur gratuit de MP4 1080p et MP3 320 kbps sur la page même, en 2 clics — sans pub, sans pop-up, sans site de conversion, sans redirection. Survolez une vidéo : vraies qualités, tailles et progression en direct. Fonctionne sur YouTube (vidéos et Shorts), TikTok, Instagram, X/Twitter, Facebook, Reddit, SoundCloud, OK.ru, Odysee, Bandcamp et Mixcloud via NoAdsDL. Gratuit jusqu’à 1080p (500 Mo vidéo / 100 Mo MP3) ; la 2K/4K et les fichiers plus gros demandent un passe Supporter.
+// @description:de ⚡ Kostenloser Downloader für MP4 in 1080p und MP3 mit 320 kbit/s direkt auf der Seite, in 2 Klicks — keine Werbung, keine Pop-ups, keine Konverter-Seiten, keine Weiterleitungen. Über ein Video fahren: echte Qualitäten, Größen, Live-Fortschritt. Funktioniert auf YouTube (Videos & Shorts), TikTok, Instagram, X/Twitter, Facebook, Reddit, SoundCloud, OK.ru, Odysee, Bandcamp & Mixcloud über NoAdsDL. Gratis bis 1080p (500 MB Video / 100 MB MP3); 2K/4K und größere Dateien: Supporter-Pass.
+// @description:it ⚡ Downloader gratuito di MP4 1080p e MP3 320 kbps direttamente nella pagina, in 2 clic — niente pubblicità, niente popup, niente siti di conversione, niente redirect. Passa sopra un video: qualità reali, dimensioni e avanzamento dal vivo. Funziona su YouTube (video e Shorts), TikTok, Instagram, X/Twitter, Facebook, Reddit, SoundCloud, OK.ru, Odysee, Bandcamp e Mixcloud tramite NoAdsDL. Gratis fino a 1080p (500 MB video / 100 MB MP3); 2K/4K e file più grandi richiedono un pass Supporter.
+// @description:nl ⚡ Gratis downloader voor MP4 in 1080p en MP3 van 320 kbps direct op de pagina, in 2 klikken — geen reclame, geen pop-ups, geen conversiesites, geen omleidingen. Beweeg over een video of feedclip voor echte kwaliteiten, bestandsgroottes en live voortgang. Werkt op YouTube (video’s en Shorts), TikTok, Instagram, X/Twitter, Facebook, Reddit, SoundCloud, OK.ru, Odysee, Bandcamp en Mixcloud via NoAdsDL. Gratis tot 1080p (500 MB video / 100 MB MP3); 2K/4K en grotere bestanden vragen een Supporter-pas.
+// @description:ru ⚡ Бесплатная загрузка MP4 в 1080p и MP3 320 кбит/с прямо на странице, в 2 клика — без рекламы, всплывающих окон, сайтов-конвертеров и переадресаций. Наведите курсор на видео: реальные качества, размеры, прогресс онлайн. Работает на YouTube (видео и Shorts), TikTok, Instagram, X/Twitter, Facebook, Reddit, SoundCloud, OK.ru, Odysee, Bandcamp и Mixcloud через NoAdsDL. Бесплатно до 1080p (500 МБ видео / 100 МБ MP3); 2K/4K и файлы больше — по пропуску Supporter.
+// @description:uk ⚡ Безкоштовне завантаження MP4 у 1080p та MP3 320 кбіт/с прямо на сторінці, за 2 кліки — без реклами, спливних вікон, сайтів-конвертерів і переадресацій. Наведіть курсор на відео: справжні якості, розміри, прогрес наживо. Працює на YouTube (відео та Shorts), TikTok, Instagram, X/Twitter, Facebook, Reddit, SoundCloud, OK.ru, Odysee, Bandcamp і Mixcloud через NoAdsDL. Безкоштовно до 1080p (500 МБ відео / 100 МБ MP3); 2K/4K і більші файли — за пропуском Supporter.
+// @description:be ⚡ Бясплатная загрузка MP4 у 1080p і MP3 320 кбіт/с проста на старонцы, у 2 клікі — без рэкламы, усплывальных вокнаў, сайтаў-канвертараў і перанакіраванняў. Навядзіце курсор на відэа: сапраўдныя якасці, памеры, прагрэс у рэальным часе. Працуе на YouTube (відэа і Shorts), TikTok, Instagram, X/Twitter, Facebook, Reddit, SoundCloud, OK.ru, Odysee, Bandcamp і Mixcloud праз NoAdsDL. Бясплатна да 1080p (500 МБ відэа / 100 МБ MP3); 2K/4K і большыя файлы — з пропускам Supporter.
+// @description:pl ⚡ Darmowy pobieracz MP4 w 1080p i MP3 320 kb/s prosto na stronie, w 2 kliknięcia — bez reklam, wyskakujących okien, stron-konwerterów i przekierowań. Najedź na dowolny film lub klip w kanale: prawdziwe jakości, rozmiary plików i postęp na żywo. Działa na YouTube (filmy i Shorts), TikTok, Instagram, X/Twitter, Facebook, Reddit, SoundCloud, OK.ru, Odysee, Bandcamp i Mixcloud przez NoAdsDL. Za darmo do 1080p (500 MB wideo / 100 MB MP3); 2K/4K i większe pliki wymagają przepustki Supporter.
+// @description:cs ⚡ Stahování MP4 v 1080p a MP3 320 kb/s zdarma přímo na stránce, ve 2 klicích — bez reklam, vyskakovacích oken, konvertorů a přesměrování. Najeďte na jakékoli video nebo klip ve feedu: skutečné kvality, velikosti souborů a průběh živě. Funguje na YouTube (videa a Shorts), TikTok, Instagram, X/Twitter, Facebook, Reddit, SoundCloud, OK.ru, Odysee, Bandcamp a Mixcloud přes NoAdsDL. Zdarma do 1080p (500 MB video / 100 MB MP3); 2K/4K a větší soubory vyžadují permanentku Supporter.
+// @description:sk ⚡ Sťahovanie MP4 v 1080p a MP3 320 kb/s zadarmo priamo na stránke, v 2 kliknutiach — bez reklám, vyskakovacích okien, konvertorov a presmerovaní. Prejdite myšou na akékoľvek video alebo klip vo feede: skutočné kvality, veľkosti súborov a priebeh naživo. Funguje na YouTube (videá a Shorts), TikTok, Instagram, X/Twitter, Facebook, Reddit, SoundCloud, OK.ru, Odysee, Bandcamp a Mixcloud cez NoAdsDL. Zadarmo do 1080p (500 MB video / 100 MB MP3); 2K/4K a väčšie súbory vyžadujú permanentku Supporter.
+// @description:hu ⚡ Ingyenes MP4 (1080p) és MP3 (320 kbps) letöltő közvetlenül az oldalon, 2 kattintással — reklámok, felugró ablakok, konverteroldalak és átirányítások nélkül. Vidd az egeret egy videóra: valódi minőségek, méretek, élő folyamat. Működik: YouTube (videók és Shorts), TikTok, Instagram, X/Twitter, Facebook, Reddit, SoundCloud, OK.ru, Odysee, Bandcamp és Mixcloud, a NoAdsDL-en át. Ingyenes 1080p-ig (500 MB videó / 100 MB MP3); a 2K/4K és a nagyobb fájlok Supporter-bérletet igényelnek.
+// @description:bg ⚡ Безплатно изтегляне на MP4 в 1080p и MP3 320 kbps направо на страницата, с 2 клика — без реклами, изскачащи прозорци, сайтове за конвертиране и пренасочвания. Посочете видео с мишката: истински качества, размери, напредък на живо. Работи в YouTube (видео и Shorts), TikTok, Instagram, X/Twitter, Facebook, Reddit, SoundCloud, OK.ru, Odysee, Bandcamp и Mixcloud чрез NoAdsDL. Безплатно до 1080p (500 MB видео / 100 MB MP3); 2K/4K и по-големите файлове изискват карта Supporter.
+// @description:hr ⚡ Besplatno preuzimanje MP4 u 1080p i MP3 od 320 kbps izravno na stranici, u 2 klika — bez reklama, skočnih prozora, stranica za pretvorbu i preusmjeravanja. Zadržite pokazivač iznad videa: prave kvalitete, veličine, napredak uživo. Radi na YouTube (videi i Shorts), TikTok, Instagram, X/Twitter, Facebook, Reddit, SoundCloud, OK.ru, Odysee, Bandcamp i Mixcloud putem NoAdsDL. Besplatno do 1080p (500 MB videa / 100 MB MP3); 2K/4K i veće datoteke traže Supporter propusnicu.
+// @description:sr ⚡ Бесплатно преузимање MP4 у 1080p и MP3 од 320 kbps директно на страници, у 2 клика — без реклама, искачућих прозора, сајтова за конвертовање и преусмеравања. Задржите показивач изнад видеа: праве квалитете, величине, напредак уживо. Ради на YouTube (видеи и Shorts), TikTok, Instagram, X/Twitter, Facebook, Reddit, SoundCloud, OK.ru, Odysee, Bandcamp и Mixcloud преко NoAdsDL. Бесплатно до 1080p (500 MB видеа / 100 MB MP3); 2K/4K и веће датотеке траже Supporter пропусницу.
+// @description:el ⚡ Δωρεάν λήψη MP4 1080p και MP3 320 kbps ακριβώς στη σελίδα, με 2 κλικ — χωρίς διαφημίσεις, αναδυόμενα, sites μετατροπής και ανακατευθύνσεις. Περάστε το ποντίκι πάνω από ένα βίντεο: πραγματικές ποιότητες, μεγέθη, ζωντανή πρόοδος. Λειτουργεί σε YouTube (βίντεο και Shorts), TikTok, Instagram, X/Twitter, Facebook, Reddit, SoundCloud, OK.ru, Odysee, Bandcamp και Mixcloud μέσω NoAdsDL. Δωρεάν έως 1080p (500 MB βίντεο / 100 MB MP3)· το 2K/4K και τα μεγαλύτερα αρχεία θέλουν πάσο Supporter.
+// @description:tr ⚡ Sayfadan ayrılmadan 2 tıkla ücretsiz 1080p MP4 ve 320 kbps MP3 indirin — reklam yok, açılır pencere yok, dönüştürücü site yok, yönlendirme yok. Bir videonun üzerine gelin: gerçek kaliteler, boyutlar, canlı ilerleme. YouTube (videolar ve Shorts), TikTok, Instagram, X/Twitter, Facebook, Reddit, SoundCloud, OK.ru, Odysee, Bandcamp ve Mixcloud üzerinde NoAdsDL ile çalışır. 1080p’ye kadar ücretsiz (500 MB video / 100 MB MP3); 2K/4K ve daha büyük dosyalar için Supporter pası gerekir.
+// @description:id ⚡ Pengunduh MP4 1080p dan MP3 320 kbps gratis langsung di halaman, hanya 2 klik — tanpa iklan, tanpa pop-up, tanpa situs konverter, tanpa pengalihan. Arahkan kursor ke video: kualitas asli, ukuran, progres langsung. Berfungsi di YouTube (video & Shorts), TikTok, Instagram, X/Twitter, Facebook, Reddit, SoundCloud, OK.ru, Odysee, Bandcamp & Mixcloud lewat NoAdsDL. Gratis hingga 1080p (video 500 MB / MP3 100 MB); 2K/4K dan file lebih besar butuh pass Supporter.
+// @description:vi ⚡ Tải MP4 1080p và MP3 320 kbps miễn phí ngay trên trang, chỉ 2 cú nhấp — không quảng cáo, không cửa sổ bật lên, không trang chuyển đổi, không chuyển hướng. Di chuột lên video: chất lượng thật, dung lượng, tiến trình trực tiếp. Hoạt động trên YouTube (video & Shorts), TikTok, Instagram, X/Twitter, Facebook, Reddit, SoundCloud, OK.ru, Odysee, Bandcamp & Mixcloud qua NoAdsDL. Miễn phí đến 1080p (video 500 MB / MP3 100 MB); 2K/4K và tệp lớn hơn cần thẻ Supporter.
+// @description:fil ⚡ Libreng 1080p MP4 at 320 kbps MP3 downloader mismo sa page, sa 2 click — walang ads, walang popup, walang converter site, walang redirect. I-hover ang video para makita ang totoong kalidad, laki at live na progreso. Gumagana sa YouTube (videos at Shorts), TikTok, Instagram, X/Twitter, Facebook, Reddit, SoundCloud, OK.ru, Odysee, Bandcamp at Mixcloud sa pamamagitan ng NoAdsDL. Libre hanggang 1080p (500 MB video / 100 MB MP3); kailangan ng Supporter pass para sa 2K/4K at mas malalaking file.
+// @description:th ⚡ โหลด MP4 1080p และ MP3 320 kbps ฟรีบนหน้าเว็บเลย ใน 2 คลิก — ไม่มีโฆษณา ไม่มีป๊อปอัป ไม่มีเว็บแปลงไฟล์ ไม่เปลี่ยนเส้นทาง วางเมาส์เหนือวิดีโอหรือคลิปในฟีดเพื่อดูคุณภาพจริง ขนาดไฟล์ และความคืบหน้าสด ๆ ใช้ได้บน YouTube (วิดีโอและ Shorts), TikTok, Instagram, X/Twitter, Facebook, Reddit, SoundCloud, OK.ru, Odysee, Bandcamp และ Mixcloud ผ่าน NoAdsDL ฟรีถึง 1080p (วิดีโอ 500 MB / MP3 100 MB) ส่วน 2K/4K และไฟล์ใหญ่กว่านั้นต้องมีพาส Supporter
+// @description:ar ⚡ نزّل MP4 بدقة 1080p وMP3 بجودة 320 kbps مجانًا على الصفحة نفسها بنقرتين — بلا إعلانات ولا نوافذ منبثقة ولا مواقع تحويل ولا إعادة توجيه. مرّر المؤشر فوق أي فيديو أو مقطع في الخلاصة لترى الجودات الحقيقية وأحجام الملفات والتقدّم مباشرة. يعمل على YouTube (فيديوهات وShorts) وTikTok وInstagram وX/Twitter وFacebook وReddit وSoundCloud وOK.ru وOdysee وBandcamp وMixcloud عبر NoAdsDL. مجاني حتى 1080p (500 MB فيديو / 100 MB MP3)؛ وجودة 2K/4K والملفات الأكبر تتطلب تذكرة Supporter.
+// @description:he ⚡ מוריד MP4 ב-1080p ו-MP3 ב-320 kbps בחינם ישירות בדף, בשתי לחיצות — בלי פרסומות, בלי חלונות קופצים, בלי אתרי המרה ובלי הפניות. רחפו מעל כל וידאו או קליפ בפיד כדי לראות איכויות אמיתיות, גדלי קבצים והתקדמות בזמן אמת. עובד ב-YouTube (סרטונים ו-Shorts), TikTok, Instagram, X/Twitter, Facebook, Reddit, SoundCloud, OK.ru, Odysee, Bandcamp ו-Mixcloud דרך NoAdsDL. בחינם עד 1080p (500 MB וידאו / 100 MB MP3); 2K/4K וקבצים גדולים יותר דורשים כרטיס Supporter.
+// @description:ja ⚡ ページ上で2クリック、1080pのMP4と320kbpsのMP3を無料でダウンロード。広告なし、ポップアップなし、変換サイトなし、リダイレクトなし。動画やフィードのクリップにカーソルを合わせると、本物の画質、ファイルサイズ、リアルタイムの進行状況が分かります。NoAdsDL経由でYouTube（動画とShorts）、TikTok、Instagram、X/Twitter、Facebook、Reddit、SoundCloud、OK.ru、Odysee、Bandcamp、Mixcloudに対応。1080pまで無料（動画500MB／MP3 100MB）。2K/4Kとそれ以上のファイルにはSupporterパスが必要です。
+// @description:ko ⚡ 페이지에서 클릭 2번으로 1080p MP4와 320kbps MP3를 무료로 다운로드: 광고, 팝업, 변환 사이트, 리디렉션 없음. 동영상이나 피드 클립에 마우스를 올리면 실제 화질, 파일 크기, 실시간 진행률을 볼 수 있습니다. NoAdsDL을 통해 YouTube(동영상과 Shorts), TikTok, Instagram, X/Twitter, Facebook, Reddit, SoundCloud, OK.ru, Odysee, Bandcamp, Mixcloud에서 작동합니다. 1080p까지 무료(동영상 500MB / MP3 100MB), 2K/4K와 더 큰 파일은 Supporter 패스가 필요합니다.
+// @description:zh-CN ⚡ 在页面上点两下，免费下载 1080p MP4 和 320kbps MP3：无广告、无弹窗、无转换网站、无跳转。把鼠标移到任意视频或信息流片段上，即可看到真实画质、文件大小和实时进度。通过 NoAdsDL 支持 YouTube（视频和 Shorts）、TikTok、Instagram、X/Twitter、Facebook、Reddit、SoundCloud、OK.ru、Odysee、Bandcamp 和 Mixcloud。1080p 以内免费（视频 500MB / MP3 100MB）；2K/4K 和更大的文件需要 Supporter 通行证。
+// @description:zh-TW ⚡ 在頁面上點兩下，免費下載 1080p MP4 和 320kbps MP3：無廣告、無彈出視窗、無轉檔網站、無跳轉。將滑鼠移到任一影片或動態消息片段上，即可看到真實畫質、檔案大小和即時進度。透過 NoAdsDL 支援 YouTube（影片和 Shorts）、TikTok、Instagram、X/Twitter、Facebook、Reddit、SoundCloud、OK.ru、Odysee、Bandcamp 和 Mixcloud。1080p 以內免費（影片 500MB / MP3 100MB）；2K/4K 和更大的檔案需要 Supporter 通行證。
+// @description:sv ⚡ Gratis hämtare för MP4 i 1080p och MP3 på 320 kbit/s direkt på sidan, med 2 klick — ingen reklam, inga popup-fönster, inga konverteringssajter, inga omdirigeringar. Håll muspekaren över en video: verkliga kvaliteter, storlekar, live-förlopp. Fungerar på YouTube (videor och Shorts), TikTok, Instagram, X/Twitter, Facebook, Reddit, SoundCloud, OK.ru, Odysee, Bandcamp och Mixcloud via NoAdsDL. Gratis upp till 1080p (500 MB video / 100 MB MP3); 2K/4K och större filer kräver ett Supporter-pass.
+// @description:da ⚡ Gratis downloader til MP4 i 1080p og MP3 på 320 kbps direkte på siden, med 2 klik — ingen reklamer, ingen pop-ups, ingen konverteringssites, ingen omdirigeringer. Hold musen over en video: rigtige kvaliteter, størrelser, live-fremskridt. Virker på YouTube (videoer og Shorts), TikTok, Instagram, X/Twitter, Facebook, Reddit, SoundCloud, OK.ru, Odysee, Bandcamp og Mixcloud via NoAdsDL. Gratis op til 1080p (500 MB video / 100 MB MP3); 2K/4K og større filer kræver et Supporter-pas.
+// @description:fi ⚡ Ilmainen MP4-lataaja (1080p) ja MP3-lataaja (320 kbps) suoraan sivulla, kahdella klikkauksella — ei mainoksia, ei ponnahdusikkunoita, ei muunnossivustoja, ei ohjauksia. Vie hiiri videon päälle: todelliset laadut, koot, edistyminen livenä. Toimii: YouTube (videot ja Shorts), TikTok, Instagram, X/Twitter, Facebook, Reddit, SoundCloud, OK.ru, Odysee, Bandcamp ja Mixcloud NoAdsDL:n kautta. Ilmainen 1080p:hen (500 Mt video / 100 Mt MP3); 2K/4K ja isommat tiedostot vaativat Supporter-passin.
+// @description:nb ⚡ Gratis nedlaster for MP4 i 1080p og MP3 på 320 kbps rett på siden, med 2 klikk — ingen reklame, ingen popup-vinduer, ingen konverteringssider, ingen omdirigeringer. Hold musepekeren over en video: ekte kvaliteter, størrelser, live fremdrift. Fungerer på YouTube (videoer og Shorts), TikTok, Instagram, X/Twitter, Facebook, Reddit, SoundCloud, OK.ru, Odysee, Bandcamp og Mixcloud via NoAdsDL. Gratis opptil 1080p (500 MB video / 100 MB MP3); 2K/4K og større filer krever et Supporter-pass.
+// @description:ka ⚡ უფასოდ ჩამოტვირთეთ 1080p MP4 და 320 kbps MP3 პირდაპირ გვერდზე, 2 დაწკაპუნებით — რეკლამის, ამომხტარი ფანჯრების, კონვერტაციის საიტებისა და გადამისამართების გარეშე. გადაატარეთ მაუსი ვიდეოს: ნამდვილი ხარისხები, ზომები, პროგრესი ცოცხლად. მუშაობს: YouTube (ვიდეოები და Shorts), TikTok, Instagram, X/Twitter, Facebook, Reddit, SoundCloud, OK.ru, Odysee, Bandcamp და Mixcloud NoAdsDL-ის მეშვეობით. უფასოა 1080p-მდე (500 MB ვიდეო / 100 MB MP3); 2K/4K და უფრო დიდი ფაილები საჭიროებს Supporter-ის საშვს.
+// @description:eo ⚡ Senpage elŝutu MP4 en 1080p kaj MP3 de 320 kbps rekte sur la paĝo per 2 alklakoj — sen reklamoj, ŝprucfenestroj, konvertaj retejoj kaj alidirektoj. Muldirektu super video: realaj kvalitoj, grandoj, viva progreso. Funkcias en YouTube (videoj kaj Shorts), TikTok, Instagram, X/Twitter, Facebook, Reddit, SoundCloud, OK.ru, Odysee, Bandcamp kaj Mixcloud per NoAdsDL. Senpage ĝis 1080p (500 MB video / 100 MB MP3); 2K/4K kaj pli grandaj dosieroj postulas Supporter-enirpermesilon.
+// @description:mr ⚡ पेजवरच २ क्लिकमध्ये 1080p MP4 आणि 320kbps MP3 मोफत डाउनलोड करा — जाहिराती नाहीत, पॉपअप नाहीत, कन्व्हर्टर साइट नाहीत, रीडायरेक्ट नाहीत. कोणत्याही व्हिडिओवर किंवा फीडमधील क्लिपवर माउस नेऊन खऱ्या क्वालिटी, फाइल साइज आणि लाइव्ह प्रगती पाहा. NoAdsDL द्वारे YouTube (व्हिडिओ आणि Shorts), TikTok, Instagram, X/Twitter, Facebook, Reddit, SoundCloud, OK.ru, Odysee, Bandcamp आणि Mixcloud वर चालते. 1080p पर्यंत मोफत (व्हिडिओ 500MB / MP3 100MB); 2K/4K आणि मोठ्या फाइल्ससाठी Supporter पास लागतो.
+// @description:ne ⚡ पेजमै २ क्लिकमा 1080p MP4 र 320kbps MP3 निःशुल्क डाउनलोड गर्नुहोस् — विज्ञापन छैन, पपअप छैन, कन्भर्टर साइट छैन, रिडाइरेक्ट छैन। कुनै पनि भिडियो वा फिडको क्लिपमाथि माउस लैजानुहोस् र वास्तविक क्वालिटी, फाइल साइज र लाइभ प्रगति हेर्नुहोस्। NoAdsDL मार्फत YouTube (भिडियो र Shorts), TikTok, Instagram, X/Twitter, Facebook, Reddit, SoundCloud, OK.ru, Odysee, Bandcamp र Mixcloud मा चल्छ। 1080p सम्म निःशुल्क (भिडियो 500MB / MP3 100MB); 2K/4K र ठूला फाइलका लागि Supporter पास चाहिन्छ।
 // @author       NoAdsDL
 // @icon         https://noadsdl.com/static/images/icon-192x192.png
 // @homepageURL  https://noadsdl.com/
@@ -165,6 +165,12 @@
   // of the way of the other one's button and panel (see place and check).
   const OTHER_WIDGETS = '[id$="-download-widget"]';
   const OTHER_BUTTONS = '[id$="-video-button"]';
+  // Set on this script's own elements: it keeps out of the way of others.
+  // Between two scripts that both do, the one with the greater id moves; a
+  // script without the marker (it never moves) is always moved around.
+  const STACKS_ATTR = "data-stacks";
+  const yieldsTo = (host, other) => !other.hasAttribute(STACKS_ATTR) || other.id < host.id;
+  const overlaps = (a, b) => a.left < b.right && b.left < a.right && a.top < b.bottom && b.top < a.bottom;
   const VIDEO_AUDIO = Object.freeze(["mp4", "mp3"]);
   const AUDIO_ONLY = Object.freeze(["mp3"]);
   const PLAYLIST_ONLY = Object.freeze(["playlist"]);
@@ -201,7 +207,7 @@
     "NoAdsDL took too long to answer. Try again.", "NoAdsDL couldn’t process this link.",
     "NoAdsDL isn’t available in your country.", "NoAdsDL returned an unexpected answer. Try again.",
     "NoAdsDL returned an unexpected file link.", "{0} feed", "NoAdsDL: turn the buttons on videos on/off",
-    "Download progress", "Already paid? Refresh",
+    "Download progress", "Already paid? Refresh", "Didn’t start? Get the file again",
   ];
   const UI_TEXT = {
     "zh-CN": [
@@ -214,6 +220,7 @@
       "视频链接", "时间比平时长。请重试或在 NoAdsDL 上打开。", "好用吗？快速评分可以帮助其他人找到它。", "评分 ★", "以后再说", "用 NoAdsDL 下载此视频",
       "无法连接 NoAdsDL。请检查网络连接。", "NoAdsDL 响应超时。请重试。", "NoAdsDL 无法处理此链接。", "NoAdsDL 在你所在的国家/地区不可用。",
       "NoAdsDL 返回了意外的响应。请重试。", "NoAdsDL 返回了意外的文件链接。", "{0} 信息流", "NoAdsDL: 开启/关闭视频上的按钮", "下载进度", "已付款？刷新",
+      "没有开始下载？重新获取文件",
     ],
     "zh-TW": [
       "等待空閒的下載位置", "正在連線至 {0}", "正在 NoAdsDL 上下載", "正在合併影片和音訊", "正在轉換為 MP3", "正在處理檔案", "即將完成", "完成", "正在開始下載",
@@ -226,6 +233,7 @@
       "用 NoAdsDL 下載此影片", "無法連線至 NoAdsDL。請檢查網路連線。", "NoAdsDL 回應逾時。請重試。", "NoAdsDL 無法處理此連結。",
       "NoAdsDL 在你所在的國家/地區無法使用。", "NoAdsDL 傳回了非預期的回應。請重試。", "NoAdsDL 傳回了非預期的檔案連結。", "{0} 動態", "NoAdsDL: 開啟/關閉影片上的按鈕", "下載進度",
       "已付款？重新整理",
+      "沒有開始下載？重新取得檔案",
     ],
     "ru": [
       "Ожидание свободного слота", "Подключение к {0}", "Загрузка на NoAdsDL", "Объединение видео и звука",
@@ -248,6 +256,7 @@
       "NoAdsDL недоступен в вашей стране.", "NoAdsDL вернул неожиданный ответ. Попробуйте снова.",
       "NoAdsDL вернул неожиданную ссылку на файл.", "Лента {0}", "NoAdsDL: Включить/выключить кнопки на видео",
       "Ход загрузки", "Уже оплатили? Обновить",
+      "Загрузка не началась? Получить файл снова",
     ],
     "uk": [
       "Очікування вільного слота", "Підключення до {0}", "Завантаження на NoAdsDL", "Об’єднання відео та звуку",
@@ -271,6 +280,7 @@
       "NoAdsDL недоступний у вашій країні.", "NoAdsDL повернув неочікувану відповідь. Спробуйте ще раз.",
       "NoAdsDL повернув неочікуване посилання на файл.", "Стрічка {0}", "NoAdsDL: Увімкнути/вимкнути кнопки на відео",
       "Хід завантаження", "Уже оплатили? Оновити",
+      "Завантаження не почалося? Отримати файл знову",
     ],
     "es": [
       "Esperando un hueco libre de descarga", "Conectando con {0}", "Descargando en NoAdsDL",
@@ -294,6 +304,7 @@
       "NoAdsDL no está disponible en tu país.", "NoAdsDL devolvió una respuesta inesperada. Inténtalo de nuevo.",
       "NoAdsDL devolvió un enlace de archivo inesperado.", "Feed de {0}",
       "NoAdsDL: Activar/desactivar los botones en los vídeos", "Progreso de la descarga", "¿Ya pagaste? Actualizar",
+      "¿No empezó? Obtener el archivo otra vez",
     ],
     "pt": [
       "Aguardando uma vaga de download", "Conectando a {0}", "Baixando no NoAdsDL", "Juntando vídeo e áudio",
@@ -316,6 +327,7 @@
       "O NoAdsDL não está disponível no seu país.", "O NoAdsDL retornou uma resposta inesperada. Tente de novo.",
       "O NoAdsDL retornou um link de arquivo inesperado.", "Feed do {0}", "NoAdsDL: Ativar/desativar os botões nos vídeos",
       "Progresso do download", "Já pagou? Atualizar",
+      "Não começou? Obter o ficheiro novamente",
     ],
     "fr": [
       "En attente d’un créneau de téléchargement", "Connexion à {0}", "Téléchargement sur NoAdsDL",
@@ -339,6 +351,7 @@
       "NoAdsDL n’est pas disponible dans votre pays.", "NoAdsDL a renvoyé une réponse inattendue. Réessayez.",
       "NoAdsDL a renvoyé un lien de fichier inattendu.", "Fil {0}", "NoAdsDL: Activer/désactiver les boutons sur les vidéos",
       "Progression du téléchargement", "Déjà payé ? Actualiser",
+      "Rien ne s’est lancé ? Obtenir à nouveau le fichier",
     ],
     "de": [
       "Warte auf einen freien Download-Platz", "Verbinde mit {0}", "Lädt auf NoAdsDL herunter",
@@ -364,6 +377,7 @@
       "NoAdsDL hat eine unerwartete Antwort geliefert. Versuche es erneut.",
       "NoAdsDL hat einen unerwarteten Dateilink geliefert.", "{0}-Feed", "NoAdsDL: Buttons auf Videos ein/aus",
       "Download-Fortschritt", "Schon bezahlt? Aktualisieren",
+      "Nichts passiert? Datei erneut holen",
     ],
     "it": [
       "In attesa di uno slot di download libero", "Connessione a {0}", "Download su NoAdsDL",
@@ -386,6 +400,7 @@
       "NoAdsDL non è disponibile nel tuo paese.", "NoAdsDL ha restituito una risposta inattesa. Riprova.",
       "NoAdsDL ha restituito un link al file inatteso.", "Feed di {0}", "NoAdsDL: Attiva/disattiva i pulsanti sui video",
       "Avanzamento del download", "Hai già pagato? Aggiorna",
+      "Non è partito? Ottieni di nuovo il file",
     ],
     "pl": [
       "Czekam na wolne miejsce pobierania", "Łączenie z {0}", "Pobieranie na NoAdsDL", "Łączenie obrazu i dźwięku",
@@ -409,6 +424,7 @@
       "NoAdsDL nie jest dostępny w Twoim kraju.", "NoAdsDL zwrócił nieoczekiwaną odpowiedź. Spróbuj ponownie.",
       "NoAdsDL zwrócił nieoczekiwany link do pliku.", "Kanał {0}", "NoAdsDL: Włącz/wyłącz przyciski na filmach",
       "Postęp pobierania", "Już zapłacone? Odśwież",
+      "Nie ruszyło? Pobierz plik ponownie",
     ],
     "tr": [
       "Boş bir indirme yeri bekleniyor", "{0} sitesine bağlanılıyor", "NoAdsDL'de indiriliyor",
@@ -432,6 +448,7 @@
       "NoAdsDL ülkenizde kullanılamıyor.", "NoAdsDL beklenmeyen bir yanıt verdi. Tekrar deneyin.",
       "NoAdsDL beklenmeyen bir dosya bağlantısı verdi.", "{0} akışı", "NoAdsDL: Videolardaki düğmeleri aç/kapat",
       "İndirme ilerlemesi", "Ödeme yaptınız mı? Yenile",
+      "Başlamadı mı? Dosyayı yeniden al",
     ],
     "id": [
       "Menunggu slot unduhan kosong", "Menghubungkan ke {0}", "Mengunduh di NoAdsDL",
@@ -454,6 +471,7 @@
       "NoAdsDL tidak tersedia di negara Anda.", "NoAdsDL memberikan respons yang tidak terduga. Coba lagi.",
       "NoAdsDL memberikan tautan file yang tidak terduga.", "Feed {0}", "NoAdsDL: Aktifkan/nonaktifkan tombol pada video",
       "Progres unduhan", "Sudah bayar? Muat ulang",
+      "Tidak mulai? Ambil file lagi",
     ],
     "vi": [
       "Đang chờ lượt tải trống", "Đang kết nối tới {0}", "Đang tải trên NoAdsDL", "Đang ghép video và âm thanh",
@@ -475,6 +493,7 @@
       "NoAdsDL không khả dụng ở quốc gia của bạn.", "NoAdsDL trả về phản hồi không mong đợi. Hãy thử lại.",
       "NoAdsDL trả về liên kết tệp không mong đợi.", "Bảng tin {0}", "NoAdsDL: Bật/tắt nút trên video", "Tiến trình tải",
       "Đã thanh toán? Làm mới",
+      "Không bắt đầu? Lấy lại tệp",
     ],
     "ja": [
       "空きスロットを待っています", "{0} に接続中", "NoAdsDL でダウンロード中", "映像と音声を結合中", "MP3 に変換中", "ファイルを処理中", "仕上げ中", "完了",
@@ -490,6 +509,7 @@
       "NoAdsDL に接続できません。接続を確認してください。", "NoAdsDL の応答に時間がかかりすぎました。もう一度お試しください。", "NoAdsDL はこのリンクを処理できませんでした。",
       "NoAdsDL はお住まいの国では利用できません。", "NoAdsDL から予期しない応答がありました。もう一度お試しください。", "NoAdsDL から予期しないファイルリンクが返されました。",
       "{0} のフィード", "NoAdsDL: 動画上のボタンをオン/オフ", "ダウンロードの進行状況", "支払い済みですか？更新",
+      "始まらない場合：ファイルをもう一度取得",
     ],
     "ko": [
       "빈 다운로드 슬롯을 기다리는 중", "{0}에 연결 중", "NoAdsDL에서 다운로드 중", "영상과 오디오 합치는 중", "MP3로 변환 중", "파일 처리 중", "마무리 중", "완료",
@@ -505,6 +525,7 @@
       "NoAdsDL에 연결할 수 없습니다. 연결을 확인하세요.", "NoAdsDL 응답이 너무 오래 걸렸습니다. 다시 시도하세요.", "NoAdsDL이 이 링크를 처리하지 못했습니다.",
       "NoAdsDL은 현재 국가에서 사용할 수 없습니다.", "NoAdsDL이 예상치 못한 응답을 보냈습니다. 다시 시도하세요.", "NoAdsDL이 예상치 못한 파일 링크를 보냈습니다.",
       "{0} 피드", "NoAdsDL: 동영상 위 버튼 켜기/끄기", "다운로드 진행률", "이미 결제하셨나요? 새로고침",
+      "시작되지 않았나요? 파일 다시 받기",
     ],
   };
 
@@ -670,7 +691,8 @@
     }
 
     if (hostIs(host, "reddit.com") || hostIs(host, "redd.it")) {
-      const direct = hostIs(host, "redd.it") && host !== "reddit.com" && Boolean(parts[0]);
+      // redd.it short links and v.redd.it videos; i.redd.it and preview.redd.it are images.
+      const direct = (host === "redd.it" || host === "v.redd.it") && Boolean(parts[0]);
       const post = /\/(?:r\/[^/]+\/)?comments\/[A-Za-z0-9]+/i.test(path);
       return direct || post
         ? page("reddit", "Reddit", "single", ROUTE.reddit, VIDEO_AUDIO)
@@ -954,10 +976,12 @@
         if (!bigEnough(rect)) continue;
         const hit = cache && cache.get(node);
         let url;
-        if (hit && Date.now() - hit.at < 2000) url = hit.url;
+        // The player node is reused when a single-page app switches clips:
+        // the cached answer is only for the page it was read on.
+        if (hit && hit.base === base && Date.now() - hit.at < 2000) url = hit.url;
         else {
           url = videoTargetUrl(node, doc);
-          if (cache) cache.set(node, {url, at: Date.now()});
+          if (cache) cache.set(node, {url, at: Date.now(), base});
         }
         if (url) return {url, rect};
         continue;
@@ -1187,6 +1211,21 @@
     return {phase: named || "downloading", progress: percent > 0 ? {fraction: Math.min(percent, 100) / 100} : null};
   }
 
+  // The next {phase, progress} while a job runs. Phases never go back; the
+  // measured fraction never goes back; a status that reports no progress
+  // clears what was shown before when the phase changed or the job is
+  // queued (no frozen "#3" once the queue position is gone).
+  function mergeProgress(phase, progress, next, nextProgress) {
+    if (PHASE_ORDER.indexOf(next) < PHASE_ORDER.indexOf(phase)) next = phase;
+    if (nextProgress && typeof nextProgress === "object") {
+      const prev = progress && typeof progress.fraction === "number" ? progress.fraction : null;
+      const merged = Object.assign({}, nextProgress);
+      if (prev !== null && typeof merged.fraction === "number" && merged.fraction < prev) merged.fraction = prev;
+      return {phase: next, progress: merged};
+    }
+    return {phase: next, progress: next !== phase || next === "queued" ? null : progress};
+  }
+
   // ── Transport ──────────────────────────────────────────────────────────
   function gmRequestFunction() {
     try {
@@ -1232,10 +1271,18 @@
         headers: url.startsWith(NOADSDL_ORIGIN + "/") ? {Accept: "application/json", "X-NoAdsDL-Client": CLIENT_LABEL} : {Accept: "application/json"},
         timeout: timeout || 45000,
         onload: (response) => {
-          let data = {};
-          try { data = JSON.parse(response.responseText || "{}"); } catch (_) { data = {}; }
-          if (!data || typeof data !== "object" || Array.isArray(data)) data = {};
           const status = Number(response.status) || 0;
+          let data = null;
+          try { data = JSON.parse(response.responseText || ""); } catch (_) { data = null; }
+          const isObject = Boolean(data) && typeof data === "object" && !Array.isArray(data);
+          // A 2xx answer that is not a JSON object (a proxy page, a captive
+          // portal, an empty body) is not an answer from NoAdsDL: retryable,
+          // never "no formats" and never progress.
+          if (status >= 200 && status < 300 && !isObject) {
+            fail(t("NoAdsDL returned an unexpected answer. Try again."));
+            return;
+          }
+          if (!isObject) data = {};
           if (status >= 200 && status < 300 && data.status !== "error" && data.ok !== false) {
             resolve(data);
             return;
@@ -1417,6 +1464,9 @@
     .error { padding: 10px 12px; border: 1px solid rgba(248,113,113,.35); border-radius: 12px; background: rgba(127,29,29,.25); color: #fecaca; font-size: 12.5px; }
     .rate { margin-top: 10px; padding: 9px 11px; border-radius: 12px; background: rgba(99,102,241,.14); font-size: 12px; color: #c7d2fe; }
     .rate a { color: #67e8f9; font-weight: 800; }
+    .note .linkbtn { padding: 0; border: 0; background: none; color: #a5b4fc; font: inherit; text-decoration: underline; cursor: pointer; }
+    /* A 44 px tap area without growing the line: padding cancelled by the margin. */
+    .compact .note .linkbtn { display: inline-block; min-height: 44px; line-height: 44px; padding: 0 8px 0 0; margin: 0; }
     .rate .linkbtn { padding: 0; border: 0; background: none; color: #94a3b8; font: inherit; text-decoration: underline; cursor: pointer; }
     .result-ok { padding: 10px 12px; border: 1px solid rgba(74,222,128,.32); border-radius: 12px; background: rgba(20,83,45,.25); color: #bbf7d0; font-size: 12.5px; }
     .spinner { width: 26px; height: 26px; margin: 10px auto; border: 3px solid rgba(148,163,184,.25); border-top-color: #7771ff; border-radius: 50%; animation: spin .8s linear infinite; }
@@ -1464,7 +1514,7 @@
   }
 
   function makeWidget(matchedPage, currentUrl) {
-    const host = el("div", {id: WIDGET_ID, "data-platform": matchedPage.platform, "data-workflow": matchedPage.workflow});
+    const host = el("div", {id: WIDGET_ID, "data-platform": matchedPage.platform, "data-workflow": matchedPage.workflow, [STACKS_ATTR]: "1"});
     for (const [prop, value] of [["position", "fixed"], ["display", "block"], ["z-index", "2147483647"]]) {
       host.style.setProperty(prop, value, "important");
     }
@@ -1497,16 +1547,29 @@
     const compactUi = () => state.mode === "compact" && inPage;
 
     // Where the user has not moved the button, it sits above another
-    // downloader userscript's button in the same corner instead of on it.
+    // downloader userscript's button when (and only when) the two would
+    // really overlap in the corner. The answer depends on where this button
+    // would sit unmoved, never on where it is now, so two scripts that both
+    // lift settle at once instead of leapfrogging.
     function stackedBottom(side, bottom) {
       if (state.dockSaved) return bottom;
-      let lift = bottom;
+      const own = host.getBoundingClientRect();
+      const w = own.width || 132;
+      const h = own.height || 48;
+      const margin = compactUi() ? 12 : 16;
+      const left = side === "left" ? margin : window.innerWidth - margin - w;
+      const others = [];
       for (const other of document.querySelectorAll(OTHER_WIDGETS)) {
-        if (other === host || !other.isConnected) continue;
+        if (other === host || !other.isConnected || !yieldsTo(host, other)) continue;
         const r = other.getBoundingClientRect();
-        if (!r.width || !r.height) continue;
-        if ((r.left + r.width / 2 < window.innerWidth / 2 ? "left" : "right") !== side) continue;
-        lift = Math.max(lift, Math.round(window.innerHeight - r.top) + 8);
+        if (r.width && r.height) others.push(r);   // a hidden widget takes no room
+      }
+      let lift = bottom;
+      for (let round = 0; round < others.length; round++) {
+        const mine = {left, right: left + w, top: window.innerHeight - lift - h, bottom: window.innerHeight - lift};
+        const hit = others.find((r) => overlaps(mine, r));
+        if (!hit) break;
+        lift = Math.max(lift, Math.round(window.innerHeight - hit.top) + 8);
       }
       return lift;
     }
@@ -1814,7 +1877,9 @@
 
     function choiceCard(choice) {
       const badge = qualityBadge(choice);
-      const sub = choice.locked ? t("🔒 Supporter") : [formatSize(choice.sizeMb), choice.fps ? choice.fps + " fps" : ""].filter(Boolean).join(" · ") || (choice.family === "audio" ? "MP3" : "MP4");
+      const sub = choice.locked
+        ? [formatSize(choice.sizeMb), t("🔒 Supporter")].filter(Boolean).join(" · ")
+        : [formatSize(choice.sizeMb), choice.fps ? choice.fps + " fps" : ""].filter(Boolean).join(" · ") || (choice.family === "audio" ? "MP3" : "MP4");
       const label = choice.title + " " + choice.format.toUpperCase() + (choice.sizeMb ? ", " + formatSize(choice.sizeMb) : "") + (choice.locked ? ", needs NoAdsDL Supporter" : "");
       return el("button", {
         class: "card" + (choice.locked ? " locked" : ""), type: "button", "aria-label": label,
@@ -1834,8 +1899,14 @@
         .map(([heading, list]) => el("div", {class: "section"}, [el("h4", {text: heading}), el("div", {class: "grid"}, list.map(choiceCard))]));
       const body = el("div", {class: "body"}, sections.length ? sections : [el("p", {class: "center", text: t("No downloadable format was found for this link.")})]);
       if (choices.some((c) => c.locked)) {
-        body.append(el("p", {class: "note"}, [t("🔒 Locked qualities need a paid "), supporterLink(t("NoAdsDL Supporter key")), t(". Everything else is free.")]),
-          el("div", {class: "row"}, [el("button", {class: "btn btn-ghost", type: "button", text: t("Already paid? Refresh"), onclick: () => { state.choices = null; loadFormats(); }})]));
+        const refresh = () => { state.choices = null; loadFormats(); };
+        // The full-width button is only for someone who just went to pay (the
+        // 2 h recheck window after a 🔒 click); otherwise a small link.
+        const waiting = state.supporterCheckSince > 0 && Date.now() - state.supporterCheckSince < SUPPORTER_RECHECK_MS;
+        const note = el("p", {class: "note"}, [t("🔒 Locked qualities need a paid "), supporterLink(t("NoAdsDL Supporter key")), t(". Everything else is free.")]);
+        if (!waiting) note.append(" ", el("button", {class: "linkbtn", type: "button", text: t("Already paid? Refresh"), onclick: refresh}));
+        body.append(note);
+        if (waiting) body.append(el("div", {class: "row"}, [el("button", {class: "btn btn-ghost", type: "button", text: t("Already paid? Refresh"), onclick: refresh})]));
       } else if (info.is_supporter) {
         body.append(el("p", {class: "note", text: t("✓ Supporter active on this browser.")}));
       }
@@ -1882,13 +1953,10 @@
         else setDockLabel("…", null);
       };
       const setPhase = (next, nextProgress) => {
-        if (PHASE_ORDER.indexOf(next) < PHASE_ORDER.indexOf(phase)) next = phase;
-        if (next !== phase) { phase = next; since = Date.now(); }
-        if (nextProgress && typeof nextProgress === "object") {
-          const prev = progress && typeof progress.fraction === "number" ? progress.fraction : null;
-          progress = Object.assign({}, nextProgress);
-          if (prev !== null && typeof progress.fraction === "number" && progress.fraction < prev) progress.fraction = prev;
-        }
+        const merged = mergeProgress(phase, progress, next, nextProgress);
+        if (merged.phase !== phase) since = Date.now();
+        phase = merged.phase;
+        progress = merged.progress;
         render();
       };
       render();
@@ -1918,7 +1986,7 @@
             if (!fileUrl) throw Object.assign(new Error(t("NoAdsDL returned an unexpected file link.")), {status: 0});
             setPhase("ready", null);
             state.busy = false;
-            saveFile(fileUrl, extra);
+            saveFile(fileUrl, extra, choice);
             return;
           }
           const view = normalizeStatus(status);
@@ -1940,7 +2008,7 @@
 
     // The file response is Content-Disposition: attachment, so navigating to
     // it saves the file and leaves this page in place.
-    function saveFile(fileUrl, container) {
+    function saveFile(fileUrl, container, choice) {
       // Attached to the document (not the shadow root), so it still works if
       // the user already navigated this single-page app elsewhere.
       const anchor = el("a", {href: fileUrl, rel: "noopener noreferrer"});
@@ -1954,11 +2022,12 @@
       container.replaceChildren(
         el("div", {class: "result-ok", role: "status", text: t("✅ File ready. Your browser is saving it — check your downloads.")}),
         el("div", {class: "row"}, [
-          // No "save again" link: NoAdsDL files are one-shot (the server
-          // removes the file once it has been delivered), so such a link
-          // would lead to a 404.
           el("button", {class: "btn btn-ghost", type: "button", text: t("Download another format"), onclick: () => { setDockLabel("", null); showChoices(); }}),
         ]),
+        // NoAdsDL files are one-shot (the server removes the file once it has
+        // been delivered), so the old link is never requested again: this
+        // starts a new job for the same choice.
+        el("p", {class: "note"}, [el("button", {class: "linkbtn", type: "button", text: t("Didn’t start? Get the file again"), onclick: () => startJob(choice)})]),
       );
       // A rating note after the 3rd saved file; after "Not now", once more
       // after the 15th. "Rate it" ends it for good. Off while LISTING_URL is empty.
@@ -2015,7 +2084,7 @@
   // the mouse (see inlineTarget). One button for the whole page, placed at
   // the top-left corner of what it is for.
   function makeInlineButton(onPick) {
-    const host = el("div", {id: INLINE_ID});
+    const host = el("div", {id: INLINE_ID, [STACKS_ATTR]: "1"});
     for (const [prop, value] of [["position", "fixed"], ["display", "none"], ["z-index", "2147483647"], ["left", "0"], ["top", "0"]]) {
       host.style.setProperty(prop, value, "important");
     }
@@ -2028,9 +2097,10 @@
     let hideTimer = 0;
     let frame = 0;
     let pointer = null;
-    let otherWidth = 104;
+    let settle = 0;
 
     function hide() {
+      clearTimeout(settle);
       clearTimeout(hideTimer);
       hideTimer = 0;
       current = null;
@@ -2052,17 +2122,32 @@
       clearTimeout(hideTimer);
       hideTimer = 0;
       current = found;
-      // Another downloader userscript's round button sits at the same corner
-      // of the video; this one goes right next to it.
-      let shift = 0;
-      for (const other of document.querySelectorAll(OTHER_BUTTONS)) {
-        if (other === host) continue;
-        const width = other.shadowRoot && other.shadowRoot.querySelector("button") ? other.shadowRoot.querySelector("button").offsetWidth : 0;
-        if (width) otherWidth = width;
-        shift = Math.max(shift, otherWidth + 6);
-      }
-      const left = Math.max(4, Math.min(found.rect.left + 8 + shift, window.innerWidth - 130 - shift));
+      position(found);
+      // The other script's button may only appear a moment after this one.
+      clearTimeout(settle);
+      settle = setTimeout(() => { if (current === found) position(found); }, 150);
+    }
+
+    // At the top-left corner of the clip. Another downloader userscript's
+    // button that is really showing there (a hidden one has no size) is not
+    // covered: this one goes right of it, or left of it at the window's edge.
+    function position(found) {
+      const width = (host.shadowRoot.querySelector("button") || {}).offsetWidth || 104;
+      const height = (host.shadowRoot.querySelector("button") || {}).offsetHeight || 38;
+      const maxLeft = Math.max(4, window.innerWidth - width - 4);
       const topPx = Math.max(4, Math.min(found.rect.top + 8, window.innerHeight - 46));
+      let left = Math.max(4, Math.min(found.rect.left + 8, maxLeft));
+      const others = [];
+      for (const other of document.querySelectorAll(OTHER_BUTTONS)) {
+        if (other === host || !yieldsTo(host, other)) continue;
+        const r = other.getBoundingClientRect();
+        if (r.width && r.height) others.push(r);
+      }
+      for (let round = 0; round < others.length; round++) {
+        const hit = others.find((r) => overlaps({left, right: left + width, top: topPx, bottom: topPx + height}, r));
+        if (!hit) break;
+        left = hit.right + 6 + width <= window.innerWidth - 4 ? hit.right + 6 : Math.max(4, hit.left - 6 - width);
+      }
       host.style.setProperty("left", Math.round(left) + "px", "important");
       host.style.setProperty("top", Math.round(topPx) + "px", "important");
       host.style.setProperty("display", "block", "important");
@@ -2199,7 +2284,7 @@
     NOADSDL_ORIGIN, LISTING_URL, VIDEO_AUDIO, pageFor, realYoutubePlaylist, sourceUrlFor, targetUrl,
     normalizeChoices, downloadParams, progressView, safeFileUrl, safeStatusPath, formatSize,
     feedPageFor, findFeedTarget, readDock, singleVideoUrl, t, setLocale, pickLocale, UI_KEYS, UI_TEXT,
-    parseSizeMb, normalizeStatus, apiGet, apiGetWithToken, requestUrl, siteOnly,
+    parseSizeMb, normalizeStatus, apiGet, apiGetWithToken, requestUrl, siteOnly, mergeProgress, inlineTarget,
   };
   if (typeof module === "object" && module.exports) {
     module.exports = api;

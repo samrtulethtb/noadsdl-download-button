@@ -249,37 +249,44 @@ test("listing copy makes only allowed claims", () => {
   assert.doesNotMatch(readme, /no watermark|watermark-free|without watermark|free 4K|4K free|unlimited|nobsdl|nsfwdl/i);
 });
 
-test("2.x listing: every title leads with the fire, names the 4 big sites and says it has no ads in English", () => {
+test("1.0.1 listing: every title leads with the fire, says Free, 1080p, no ads and names the big sites; descriptions state the free limits", () => {
   const header = headerOf(read());
-  assert.match(header, /^\/\/ @name\s+🔥 NoAdsDL Video & MP3 Downloader – .* ⚡ No Ads, No Redirects$/m);
-  assert.match(header, /^\/\/ @description\s+⚡ Download videos & MP3 right on the page in 2 clicks: no ads, no redirects, no converter sites, no popups\./m);
+  assert.match(header, /^\/\/ @name\s+🔥 Free All-in-One Video & MP3 Downloader – YouTube, TikTok, Instagram, X & More ⚡ 1080p, No Ads$/m);
+  assert.match(header, /^\/\/ @description\s+⚡ Free 1080p MP4 & 320kbps MP3 downloader right on the page in 2 clicks — no ads, no popups, no converter sites, no redirects\./m);
   const names = [...header.matchAll(/^\/\/ @name(?::\S+)?\s+(.*)$/gm)].map((m) => m[1]);
   assert.equal(names.length, 40);
   for (const name of names) {
-    assert.ok(name.startsWith("🔥 NoAdsDL") && name.includes("⚡"), name);
+    assert.ok(name.startsWith("🔥") && name.includes("⚡") && name.includes("1080p"), name);
     for (const site of ["YouTube", "TikTok", "Instagram", "X"]) assert.ok(name.includes(site), `${site}: ${name}`);
   }
   const descs = [...header.matchAll(/^\/\/ @description(?::\S+)?\s+(.*)$/gm)].map((m) => m[1]);
   assert.equal(descs.length, 40);
   for (const d of descs) {
     assert.ok(d.startsWith("⚡"), d);
-    assert.ok(d.includes("MP3") && d.includes("MP4") && d.includes("Supporter") && d.includes("4K"), d);
+    assert.ok(d.includes("MP3") && d.includes("MP4") && d.includes("Supporter") && d.includes("4K") && d.includes("1080p"), d);
+    assert.ok(d.includes("500") && d.includes("100"), d);
   }
+  // The free limits the description states are the ones the code enforces.
+  const source = read();
+  assert.match(source, /FREE_LIMIT_DEFAULT_MB = 500;/);
+  assert.match(source, /FREE_MP3_LIMIT_MB = 100;/);
+  assert.match(source, /FREE_LIMIT_MARGIN = 1\.1;/);
 });
 
-test("site counts in the name and the listing match the platforms the script really serves", () => {
+test("site counts: every description names exactly the platforms the script serves; the listing count matches", () => {
   // Distinct platforms behind the @match domains (youtu.be is YouTube, redd.it is Reddit...).
   const header = headerOf(read());
   const platforms = new Set(matchDomains(header).map((d) => page(SAMPLE[d]).platform));
-  const name = header.match(/^\/\/ @name\s+(.*)$/m)[1];
-  const named = name.match(/– (.*) & (\d+) more/);
-  assert.ok(named, name);
-  assert.equal(named[1].split(", ").length + Number(named[2]), platforms.size, name);
-  // The same number in every translated name.
-  const counts = [...header.matchAll(/^\/\/ @name:\S+\s+(.*)$/gm)].map((m) => m[1].match(/\b(\d+)\b/)?.[1] ?? "");
-  assert.ok(counts.every((c) => c === named[2]), counts.join());
+  const sites = ["YouTube", "TikTok", "Instagram", "X/Twitter", "Facebook", "Reddit", "SoundCloud", "OK.ru", "Odysee", "Bandcamp", "Mixcloud"];
+  assert.equal(sites.length, platforms.size);
+  const descs = [...header.matchAll(/^\/\/ @description(?::\S+)?\s+(.*)$/gm)].map((m) => m[1]);
+  for (const d of descs) for (const site of sites) assert.ok(d.includes(site), `${site}: ${d}`);
   const listing = readFileSync(new URL("GREASYFORK_LISTING.md", SCRIPT), "utf8");
   assert.equal(Number(listing.match(/\*\*(\d+) sites:\*\*/)[1]), platforms.size);
+  // One short link to the site, no block of deep links, no plain-http links.
+  assert.match(listing, /^Also works without installing at \[noadsdl\.com\]\(https:\/\/noadsdl\.com\/\)\.$/m);
+  assert.equal((listing.match(/noadsdl\.com\/[a-z][^)\s\]]*/g) || []).filter((l) => !/supporter|contact/.test(l)).length, 0);
+  assert.doesNotMatch(listing, /http:\/\//);
 });
 
 test("YouTube-style dictionaries: free video, Supporter video, MP3 bitrates; NoAdsDL string sizes are parsed", () => {
@@ -530,6 +537,53 @@ test("errors: status-200 job errors, locked formats and stale formats keep their
   assert.match(geo.message, /isn’t available in your country/);
   const limited = await run(429, {error: "daily_cap", message: "You reached today’s free limit."});
   assert.equal(limited.retryable, true);
+});
+
+test("a 2xx answer that is not a JSON object is a retryable \"unexpected answer\", never an empty success (1.0.1)", async () => {
+  const raw = (status, text) => {
+    globalThis.GM_xmlhttpRequest = (opts) => setImmediate(() => opts.onload({status, responseText: text}));
+  };
+  try {
+    for (const text of ["<html>Captive portal</html>", "", "null", "[]", "42", "\"ok\""]) {
+      raw(200, text);
+      await assert.rejects(() => mod.apiGet("/api/video-info?url=x", 1000), (e) => e.retryable === true && e.status === 0 && /unexpected answer\. Try again\./.test(e.message), JSON.stringify(text));
+    }
+    // A real object still resolves; a non-2xx HTML page is still the server error it was.
+    raw(200, "{}");
+    assert.deepEqual(await mod.apiGet("/api/video-info?url=x", 1000), {});
+    raw(502, "<html>Bad gateway</html>");
+    await assert.rejects(() => mod.apiGet("/api/video-info?url=x", 1000), (e) => e.retryable === true && e.status === 502);
+  } finally {
+    delete globalThis.GM_xmlhttpRequest;
+  }
+});
+
+test("progress while a job runs: phases and the measured fraction never go back; no progress clears a stale queue position (1.0.1)", () => {
+  const {mergeProgress} = mod;
+  let state = mergeProgress("requesting", null, "queued", {queue_position: 3});
+  assert.deepEqual(state, {phase: "queued", progress: {queue_position: 3}});
+  // The queue position is gone: no frozen "#3".
+  state = mergeProgress(state.phase, state.progress, "queued", null);
+  assert.deepEqual(state, {phase: "queued", progress: null});
+  // Queued -> downloading without numbers: the queue entry does not carry over.
+  state = mergeProgress("queued", {queue_position: 2}, "downloading", null);
+  assert.deepEqual(state, {phase: "downloading", progress: null});
+  // A measured fraction never goes back, and a poll with no number in the same phase keeps it.
+  state = mergeProgress("downloading", {fraction: 0.5}, "downloading", {fraction: 0.4});
+  assert.equal(state.progress.fraction, 0.5);
+  state = mergeProgress("downloading", {fraction: 0.5}, "downloading", null);
+  assert.deepEqual(state, {phase: "downloading", progress: {fraction: 0.5}});
+  // A phase never goes back (a late "queued" after downloading stays downloading).
+  state = mergeProgress("downloading", {fraction: 0.5}, "queued", null);
+  assert.equal(state.phase, "downloading");
+});
+
+test("redd.it: only redd.it short links and v.redd.it videos; image hosts get no button (1.0.1)", () => {
+  assert.equal(page("https://redd.it/abc123")?.platform, "reddit");
+  assert.equal(page("https://v.redd.it/abc123")?.platform, "reddit");
+  assert.equal(page("https://i.redd.it/abc123.jpg"), null);
+  assert.equal(page("https://preview.redd.it/abc123.jpg?width=640"), null);
+  assert.equal(page("https://redd.it/"), null);
 });
 
 test("polling is every 2 s (NoAdsDL allows 100 requests a minute per IP, polls included)", () => {

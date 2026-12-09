@@ -99,8 +99,8 @@ page from the panel, coming back to the tab lists the same link's formats again
 Refresh** does the same by hand.
 
 NoAdsDL's free downloads are one-shot: once the browser has received a file, the server
-removes it, so the panel offers **Download another format** (which starts a
-new job) instead of a "save again" link.
+removes it, so the panel never asks for the same file twice: **Download another
+format** and **Didn't start? Get the file again** both start a new job.
 
 ## Privacy and permissions
 

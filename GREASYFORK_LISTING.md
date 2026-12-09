@@ -1,10 +1,11 @@
-## 🔥 Download right on the page: 2 clicks, no ads, no redirects, no converter sites
+## 🔥 Free 1080p MP4 & 320 kbps MP3 right on the page — no ads, no popups, no redirects
 
-<img src="https://raw.githubusercontent.com/samrtulethtb/noadsdl-download-button/main/media/youtube-formats.png" alt="NoAdsDL panel on a video page: real MP4 qualities and MP3 bitrates with file sizes" width="430">
+<img src="https://raw.githubusercontent.com/samrtulethtb/noadsdl-download-button/main/media/youtube-formats.png" alt="NoAdsDL on a YouTube watch page: the Download button on the video and the panel with real MP4 qualities and MP3 bitrates with file sizes" width="430">
 
-Point at a video, hit **⬇ Download** (or the button in the corner), pick a
-quality and the file lands in your browser's downloads. You never leave the
-page, and you never see a popup, a countdown or a "convert here" site.
+Hover any video or click **⬇ Download**, pick a quality with its real file size,
+and save straight to your browser. **Free up to 1080p Full HD MP4 (500 MB) and
+320 kbps MP3 (100 MB)**: no account, no converter sites, no countdowns, and you
+never leave the page.
 
 **11 sites:** YouTube (videos, Shorts, MP3) · TikTok · Instagram · X / Twitter ·
 Facebook · Reddit · OK.ru · Odysee · SoundCloud (MP3) · Bandcamp (MP3) ·
@@ -46,20 +47,7 @@ open NoAdsDL's own page instead.
 
 <img src="https://raw.githubusercontent.com/samrtulethtb/noadsdl-download-button/main/media/youtube-progress.png" alt="Live download progress with percentage" width="430">
 
-**Works on** — each link opens that site's page on noadsdl.com, which also works
-without the script:
-[YouTube video downloader](https://noadsdl.com/youtube-video-download-no-ads) ·
-[YouTube to MP3](https://noadsdl.com/youtube-to-mp3) ·
-[YouTube Shorts downloader](https://noadsdl.com/youtube-shorts-downloader) ·
-[YouTube playlist downloader](https://noadsdl.com/youtube-playlist-downloader) ·
-[TikTok video downloader](https://noadsdl.com/tiktok-video-download-no-ads) ·
-[Instagram video downloader](https://noadsdl.com/instagram-video-download-no-ads) ·
-[Facebook video downloader](https://noadsdl.com/facebook-video-downloader) ·
-[Reddit video downloader](https://noadsdl.com/reddit-video-downloader) ·
-[Twitter/X video downloader](https://noadsdl.com/twitter-video-downloader) ·
-[SoundCloud to MP3](https://noadsdl.com/soundcloud-to-mp3) ·
-[Universal video downloader](https://noadsdl.com/universal-video-download-no-ads)
-(OK.ru, Odysee, Bandcamp, Mixcloud)
+Also works without installing at [noadsdl.com](https://noadsdl.com/).
 
 ### ▶️ Try it
 
@@ -71,7 +59,7 @@ After installing, open one of these public pages and click **Download**:
 | OK.ru | https://ok.ru/video/3568183087575 |
 | Odysee | https://odysee.com/@gardeningincanada:b/plants-i-will-never-grow-again.-the:e |
 | Bandcamp (MP3) | https://benprunty.bandcamp.com/track/lanius-battle |
-| SoundCloud (MP3) | http://soundcloud.com/ethmusic/lostin-powers-she-so-heavy |
+| SoundCloud (MP3) | https://soundcloud.com/ethmusic/lostin-powers-she-so-heavy |
 
 ### Free and Supporter (disclosed as `@antifeature payment`)
 
@@ -103,7 +91,9 @@ bought there shows at once (or tap **Already paid? Refresh**).
 ### Good to know
 
 - Files from NoAdsDL's free downloads are one-shot: the server removes a file
-  once your browser has it, so use **Download another format** for a new job.
+  once your browser has it. If a save did not start, **Didn't start? Get the file
+  again** runs a new job for the same quality; **Download another format** picks a
+  different one.
 - Private, login-only, paywalled or DRM content is not supported.
 - Download only media you are allowed to save.
 

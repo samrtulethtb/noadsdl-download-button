@@ -184,8 +184,11 @@ async function main() {
     const cards = await shadow(page, '.card').evaluateAll((els) => els.map((e) => [e.querySelector('.q').textContent, e.classList.contains('locked')]));
     check('real choices; only the Supporter quality is locked', JSON.stringify(cards) === JSON.stringify(CARDS_FREE), cards);
     const sizes = await shadow(page, '.card .s').allTextContents();
-    check('sizes are parsed from "~26.9" text; an unknown size ("?") shows no number, not NaN', JSON.stringify(sizes) === JSON.stringify(['~27 MB', 'MP4', '~215 MB', '🔒 Supporter', '~3.3 MB', '~6.6 MB', '~8.2 MB']), sizes);
+    check('sizes are parsed from "~26.9" text; an unknown size ("?") shows no number, not NaN', JSON.stringify(sizes) === JSON.stringify(['~27 MB', 'MP4', '~215 MB', '~900 MB · 🔒 Supporter', '~3.3 MB', '~6.6 MB', '~8.2 MB']), sizes);
     check('locked choice is explained honestly', (await shadow(page, '.note').textContent()).includes('Locked qualities need a paid NoAdsDL Supporter key'));
+    check('locked card keeps its size next to the lock', (await shadow(page, '.card.locked .s').textContent()) === '~900 MB · 🔒 Supporter');
+    check('before any 🔒 click, "Already paid? Refresh" is a small inline link, not a full-width button',
+      (await shadow(page, '.note .linkbtn').textContent()) === 'Already paid? Refresh' && (await shadow(page, '.body .row .btn-ghost').count()) === 0);
 
     const popupPromise = context.waitForEvent('page');
     await shadow(page, '.card.locked').click();
@@ -236,6 +239,14 @@ async function main() {
       (await shadow(page, '.result-ok ~ .row .btn').count()) === 1 && (await shadow(page, '.row .btn').first().textContent()) === 'Download another format' && (await shadow(page, 'a.btn').count()) === 0);
     check('no rating note while the script has no listing id', (await shadow(page, '.rate').count()) === 0 && await page.evaluate(() => window.__gmStore['noadsdl.savedCount'] === 1));
     check('finished bar is full and plain (no result-box styling)', await shadow(page, '.bar').evaluate((n) => n.className === 'bar done' && getComputedStyle(n).paddingTop === '0px'));
+    // "Didn't start?": a NEW job for the same choice (the file is one-shot, never asked for twice).
+    check('a small "Didn\'t start? Get the file again" link is shown, as a button and not as a file link', (await shadow(page, '.result-ok ~ .note .linkbtn').textContent()) === 'Didn’t start? Get the file again' && (await shadow(page, 'a[href*="free-download/file"]').count()) === 0);
+    const jobsBefore = calls.filter((c) => c.startsWith('/download?')).length;
+    const secondDownload = page.waitForEvent('download');
+    await shadow(page, '.result-ok ~ .note .linkbtn').click();
+    await secondDownload;
+    check('it starts a new job with the same format, not a second request for the old file', jobsBefore === 1 && calls.filter((c) => c.startsWith('/download?')).length === 2 && calls.filter((c) => c.startsWith('/download?')).every((c) => c === job), calls);
+    await shadow(page, '.result-ok').waitFor();
     // The script's own requests (GM_xmlhttpRequest); the Supporter page and the file are browser navigations.
     const own = headers.filter((h, i) => /^\/(?:api\/(?:video-info|free-download\/status)|download\?)/.test(calls[i]));
     check('every request to noadsdl.com carries X-NoAdsDL-Client: userscript', own.length >= 5 && own.every((h) => h['x-noadsdl-client'] === 'userscript'), own.map((h) => h['x-noadsdl-client']));
@@ -398,7 +409,7 @@ async function main() {
     await returnToTab();
     await page.waitForTimeout(200);
     check('coming back to the tab without a 🔒 click sends nothing', infoCalls() === 1, calls);
-    check('the lock note offers "Already paid? Refresh"', (await shadow(page, '.body .row .btn-ghost').textContent()) === 'Already paid? Refresh');
+    check('the lock note offers "Already paid? Refresh" as a small inline link', (await shadow(page, '.note .linkbtn').textContent()) === 'Already paid? Refresh' && (await shadow(page, '.body .row .btn-ghost').count()) === 0);
 
     const popupPromise = context.waitForEvent('page');
     await shadow(page, '.card.locked').click();
@@ -433,7 +444,7 @@ async function main() {
     await shadow(page, '.dock .btn-primary').click();
     await shadow(page, '.card.locked').waitFor();
     supporter = true;
-    await shadow(page, '.body .row .btn-ghost').click();
+    await shadow(page, '.note .linkbtn').click();
     await page.waitForFunction(() => {
       const r = document.getElementById('noadsdl-download-widget').shadowRoot;
       return r.querySelectorAll('.card').length === 7 && !r.querySelector('.card.locked');
@@ -588,7 +599,7 @@ async function main() {
     await shadow(page, '.card').first().waitFor();
     const headings = await shadow(page, '.section h4').allTextContents();
     check('zh-CN: format groups are translated', JSON.stringify(headings) === JSON.stringify(['视频 · MP4', '音频 · MP3']), headings);
-    check('zh-CN: the Supporter note is translated around its link', (await shadow(page, '.note').textContent()) === '🔒 锁定的画质需要付费的NoAdsDL Supporter 密钥。其他全部免费。');
+    check('zh-CN: the Supporter note is translated around its link', (await shadow(page, '.note').textContent()) === '🔒 锁定的画质需要付费的NoAdsDL Supporter 密钥。其他全部免费。 已付款？刷新');
     check('zh-CN: the footer link names NoAdsDL', (await shadow(page, '.foot a').first().textContent()).includes('NoAdsDL'));
     const downloadPromise = page.waitForEvent('download');
     await shadow(page, '.card:not(.locked)').first().click();
@@ -846,6 +857,106 @@ async function main() {
     await context.close();
   }
 
+
+  // 1a3. Just back from the Supporter page without a pass yet: the full-width button is for this window only.
+  {
+    const api = (route, url) => (url.pathname === '/api/video-info' ? json(route, VIDEO_INFO) : route.fulfill({contentType: 'text/html', body: '<h1>NoAdsDL page</h1>'}));
+    const {context, page} = await setup(browser, {api});
+    await page.goto('https://www.youtube.com/watch?v=dQw4w9WgXcQ');
+    await inject(page, true);
+    await shadow(page, '.dock .btn-primary').click();
+    await shadow(page, '.card.locked').waitFor();
+    const popupPromise = context.waitForEvent('page');
+    await shadow(page, '.card.locked').click();
+    (await popupPromise).close();
+    await page.bringToFront();
+    await page.evaluate(() => window.dispatchEvent(new Event('focus')));
+    await shadow(page, '.body .row .btn-ghost').waitFor();
+    check('after a 🔒 click the panel shows the full "Already paid? Refresh" button and no duplicate inline link',
+      (await shadow(page, '.body .row .btn-ghost').textContent()) === 'Already paid? Refresh' && (await shadow(page, '.note .linkbtn').count()) === 0);
+    await context.close();
+  }
+
+  // 1v. A 2xx answer that is not a JSON object is "unexpected answer, try again", never "no formats" and never progress.
+  {
+    const bad = (route) => route.fulfill({status: 200, contentType: 'text/html', body: '<html>Captive portal</html>'});
+    const {context, page, errors} = await setup(browser, {api: (route, url) => (url.pathname === '/api/video-info' ? bad(route) : route.fulfill({contentType: 'text/html', body: '<h1>x</h1>'}))});
+    await page.goto('https://www.youtube.com/watch?v=dQw4w9WgXcQ');
+    await inject(page, true);
+    await shadow(page, '.dock .btn-primary').click();
+    await shadow(page, '.error').waitFor();
+    check('formats: an HTML 200 shows "unexpected answer" with Try again, not "No downloadable format"',
+      (await shadow(page, '.error').textContent()) === 'NoAdsDL returned an unexpected answer. Try again.' && (await shadow(page, '.row .btn-primary').textContent()) === 'Try again' && (await shadow(page, '.center').count()) === 0);
+    await context.close();
+    check('formats: no page errors', errors.length === 0, errors);
+  }
+  {
+    let statusCalls = 0;
+    const api = (route, url) => {
+      if (url.pathname === '/api/video-info') return json(route, VIDEO_INFO);
+      if (url.pathname === '/download') return json(route, {ok: true, async: true, free_async: true, job_id: 'fixturejob1', status: 'processing', status_url: '/api/free-download/status/fixturejob1'});
+      if (url.pathname === '/api/free-download/status/fixturejob1') { statusCalls += 1; return route.fulfill({status: 200, contentType: 'text/html', body: ''}); }
+      return route.fulfill({contentType: 'text/html', body: '<h1>x</h1>'});
+    };
+    const {context, page} = await setup(browser, {api});
+    await page.goto('https://www.youtube.com/watch?v=dQw4w9WgXcQ');
+    await inject(page, true);
+    await shadow(page, '.dock .btn-primary').click();
+    await shadow(page, '.card:not(.locked)').first().click();
+    await shadow(page, '.error').waitFor({timeout: 8000});
+    check('polling: non-JSON 200 answers count as misses (5, then an error), they never reset the count or show progress',
+      statusCalls === 5 && (await shadow(page, '.error').textContent()) === 'NoAdsDL returned an unexpected answer. Try again.', statusCalls);
+    await context.close();
+  }
+
+  // 1w. The 2 s cache of a clip's link is per page: a single-page app that reuses the player gets the new clip.
+  {
+    const html = '<!doctype html><html><body style="margin:0"><div id="movie_player" style="position:absolute;left:20px;top:20px;width:640px;height:360px;background:#000"><video style="position:absolute;top:-500px;width:640px;height:360px"></video></div></body></html>';
+    const {context, page, calls} = await setup(browser, {api: happyApi(), html});
+    await page.goto('https://www.youtube.com/watch?v=aaaaaaaaaaa');
+    await inject(page, true);
+    await page.mouse.move(300, 200);
+    const button = page.locator('#noadsdl-video-button');
+    await button.waitFor({state: 'visible', timeout: 3000});
+    await page.evaluate(() => history.pushState({}, '', '/watch?v=bbbbbbbbbbb'));   // same player node, new clip, within 2 s
+    await page.mouse.move(310, 210);
+    await page.waitForTimeout(100);
+    await button.locator('button').click();
+    await shadow(page, '.card').first().waitFor();
+    check('SPA switch within 2 s opens the new clip, not the previous one', calls.some((c) => c.includes('v%3Dbbbbbbbbbbb')) && !calls.some((c) => c.includes('v%3Daaaaaaaaaaa')), calls);
+    await context.close();
+  }
+
+  // 1x2. Redd.it: short links and v.redd.it only; image hosts get no button.
+  {
+    const {context, page} = await setup(browser, {api: happyApi()});
+    await page.goto('https://i.redd.it/abcdef123456.jpg');
+    await inject(page, true);
+    check('i.redd.it (an image) gets no button', (await page.locator('#noadsdl-download-widget').count()) === 0);
+    await page.goto('https://v.redd.it/abcdef123456');
+    await inject(page, true);
+    check('v.redd.it (a video) gets the button', (await page.locator('#noadsdl-download-widget').count()) === 1);
+    await context.close();
+  }
+
+  // 1y2. A stale queue position does not stay on screen once the server stops sending one.
+  {
+    const statuses = [
+      {ok: true, file_id: SUP_ID, status: 'queued', phase: 'queued', queue_position: 3},
+      {ok: true, file_id: SUP_ID, status: 'queued', phase: 'queued'},
+      {ok: true, file_id: SUP_ID, status: 'queued', phase: 'queued'},
+    ];
+    const {context, page} = await setup(browser, {api: supporterApi(statuses)});
+    await page.goto('https://www.youtube.com/watch?v=dQw4w9WgXcQ');
+    await inject(page, true);
+    await shadow(page, '.dock .btn-primary').click();
+    await shadow(page, '.card:not(.locked)').first().click();
+    await page.waitForFunction(() => /#3/.test(document.getElementById('noadsdl-download-widget').shadowRoot.querySelector('.status-line').textContent));
+    await page.waitForFunction(() => !/#3/.test(document.getElementById('noadsdl-download-widget').shadowRoot.querySelector('.status-line').textContent), null, {timeout: 6000});
+    check('queue position #3 is shown, then cleared when the next status has none', true);
+    await context.close();
+  }
+
   // 12. Coexistence: the NoBsDL userscript and this one on the same page (either load order).
   if (!fs.existsSync(NOBSDL_FILE)) {
     console.log('[SKIP] coexistence with the NoBsDL userscript (file not found: ' + NOBSDL_FILE + ')');
@@ -918,6 +1029,110 @@ async function main() {
         check('coexistence: both are inside the thumbnail row and the window', boxes.every((x) => x.x >= 0 && x.y >= 0 && x.x + x.width <= 1280), boxes);
       }
       check('coexistence: no page errors with hover buttons', errors.length === 0, errors);
+      await context.close();
+    }
+  }
+
+  // 12b. Coexistence rules: lift only when really overlapping, hidden widgets take no room,
+  // two scripts with the same logic settle (no leapfrogging), the right edge is not pushed back.
+  {
+    const COPY = FAST.split('noadsdl-download-widget').join('aaa-download-widget').split('noadsdl-video-button').join('aaa-video-button');
+    const rectOf = (page, id) => page.evaluate((i) => { const n = document.getElementById(i); if (!n) return null; const r = n.getBoundingClientRect(); return {left: Math.round(r.left), right: Math.round(r.right), top: Math.round(r.top), bottom: Math.round(r.bottom)}; }, id);
+    const inter = (a, b) => Math.max(0, Math.min(a.right, b.right) - Math.max(a.left, b.left)) * Math.max(0, Math.min(a.bottom, b.bottom) - Math.max(a.top, b.top));
+    const fake = (id, style, extra) => '<div id="' + id + '" ' + (extra || '') + ' style="position:fixed;' + style + '"></div>';
+    const open = async (extraHtml, scripts) => {
+      const html = '<!doctype html><html><body style="margin:0">' + (extraHtml || '') + '</body></html>';
+      const ctx = await setup(browser, {api: happyApi(), html});
+      await ctx.page.goto('https://www.youtube.com/watch?v=dQw4w9WgXcQ');
+      await ctx.page.addScriptTag({content: GM_POLYFILL});
+      for (const code of scripts) { await ctx.page.addScriptTag({content: code}); await ctx.page.waitForTimeout(80); }
+      await ctx.page.waitForTimeout(1700);
+      return ctx;
+    };
+    // Alone: the default corner.
+    const alone = await open('', [FAST]);
+    const base = await rectOf(alone.page, 'noadsdl-download-widget');
+    await alone.context.close();
+    // Another widget far away (top right): no lift.
+    const far = await open(fake('zzz-download-widget', 'right:16px;top:20px;width:130px;height:46px'), [FAST]);
+    const farRect = await rectOf(far.page, 'noadsdl-download-widget');
+    check('a widget that does not overlap in the corner does not lift this one', farRect.top === base.top && farRect.bottom === base.bottom, [farRect, base]);
+    await far.context.close();
+    // A hidden widget (display:none) takes no room.
+    const hidden = await open(fake('zzz-download-widget', 'display:none;right:16px;bottom:16px;width:130px;height:46px'), [FAST]);
+    const hiddenRect = await rectOf(hidden.page, 'noadsdl-download-widget');
+    check('a hidden widget does not lift this one', hiddenRect.top === base.top, [hiddenRect, base]);
+    await hidden.context.close();
+    // A widget really in the same corner (one that never moves): lifted clear of it.
+    const near = await open(fake('zzz-download-widget', 'right:' + (1280 - base.right) + 'px;top:' + base.top + 'px;width:' + (base.right - base.left) + 'px;height:' + (base.bottom - base.top) + 'px'), [FAST]);
+    const nearRect = await rectOf(near.page, 'noadsdl-download-widget');
+    const nearOther = await rectOf(near.page, 'zzz-download-widget');
+    check('a widget on the same spot lifts this one clear of it', inter(nearRect, nearOther) === 0 && nearRect.bottom <= nearOther.top, [nearRect, nearOther]);
+    await near.context.close();
+    // Two copies of this script (same logic): settle, do not overlap, do not move afterwards.
+    const two = await open('', [FAST, COPY]);
+    const samples = [];
+    for (let i = 0; i < 4; i++) {
+      samples.push([await rectOf(two.page, 'noadsdl-download-widget'), await rectOf(two.page, 'aaa-download-widget')]);
+      await two.page.waitForTimeout(1600);
+    }
+    check('two scripts with the same logic do not overlap', inter(samples[0][0], samples[0][1]) === 0, samples[0]);
+    check('and they never leapfrog: positions stay put for 6 s', samples.every((x) => JSON.stringify(x) === JSON.stringify(samples[0])), samples);
+    check('the script with the greater id is the one that moves; the other stays in the corner', samples[0][1].top === base.top && samples[0][0].bottom <= samples[0][1].top, samples[0]);
+    check('both are inside the window', samples[0].every((r) => r.left >= 0 && r.top >= 0 && r.right <= 1280 && r.bottom <= 800), samples[0]);
+    await two.context.close();
+
+    // Hover buttons.
+    const thumb = (left) => '<a id="thumb" href="/watch?v=abcdefghijk" style="position:absolute;left:' + left + 'px;top:20px;width:180px;height:180px;display:block"><img alt="" style="width:180px;height:180px;display:block;background:#333"></a>';
+    const hoverBoxes = async (page, ids, x, y) => {
+      for (let i = 0; i < 6; i++) { await page.mouse.move(x + i, y + i); await page.waitForTimeout(60); }
+      await page.waitForTimeout(400);
+      const out = [];
+      for (const id of ids) out.push(await page.locator('#' + id + ' button').boundingBox());
+      return out;
+    };
+    // Two copies: side by side, steady while the mouse keeps moving.
+    {
+      const {context, page, errors} = await setup(browser, {api: happyApi(), html: '<!doctype html><html><body style="margin:0">' + thumb(20) + '</body></html>'});
+      await page.goto('https://www.youtube.com/');
+      await page.addScriptTag({content: GM_POLYFILL});
+      await page.addScriptTag({content: FAST});
+      await page.addScriptTag({content: COPY});
+      await page.waitForTimeout(200);
+      const first = await hoverBoxes(page, ['noadsdl-video-button', 'aaa-video-button'], 60, 60);
+      await page.waitForTimeout(500);
+      const later = await hoverBoxes(page, ['noadsdl-video-button', 'aaa-video-button'], 70, 70);
+      check('two hover buttons with the same logic sit side by side', first[0] && first[1] && inter({left: first[0].x, right: first[0].x + first[0].width, top: first[0].y, bottom: first[0].y + first[0].height}, {left: first[1].x, right: first[1].x + first[1].width, top: first[1].y, bottom: first[1].y + first[1].height}) === 0, first);
+      check('and they stay put while the mouse keeps moving (no leapfrogging)', first.every((b, n) => Math.abs(b.x - later[n].x) <= 1 && Math.abs(b.y - later[n].y) <= 2), [first, later]);
+      check('two hover buttons: no page errors', errors.length === 0, errors);
+      await context.close();
+    }
+    // A hidden button of another script does not shift this one.
+    {
+      const {context, page} = await setup(browser, {api: happyApi(), html: '<!doctype html><html><body style="margin:0">' + thumb(20) + fake('zzz-video-button', 'display:none;left:0;top:0;width:104px;height:38px', 'data-stacks="1"') + '</body></html>'});
+      await page.goto('https://www.youtube.com/');
+      await page.addScriptTag({content: GM_POLYFILL});
+      await page.addScriptTag({content: FAST});
+      await page.waitForTimeout(200);
+      const [mine] = await hoverBoxes(page, ['noadsdl-video-button'], 60, 60);
+      check('a hidden button of another script does not shift this one', mine && Math.round(mine.x) === 28, mine);
+      await context.close();
+    }
+    // The real NoBsDL button at the right edge: both inside the window, not on top of each other.
+    if (fs.existsSync(NOBSDL_FILE)) {
+      const OTHER = fs.readFileSync(NOBSDL_FILE, 'utf8');
+      const {context, page, errors} = await setup(browser, {api: happyApi(), html: '<!doctype html><html><body style="margin:0">' + thumb(1090) + '</body></html>'});
+      await page.goto('https://www.youtube.com/');
+      await page.addScriptTag({content: GM_POLYFILL});
+      await page.addScriptTag({content: OTHER});
+      await page.addScriptTag({content: FAST});
+      await page.waitForTimeout(200);
+      const boxes = await hoverBoxes(page, ['nobsdl-video-button', 'noadsdl-video-button'], 1150, 60);
+      const ok = boxes[0] && boxes[1];
+      const [p, q] = boxes;
+      check('right edge with the NoBsDL button: both inside the window and not on top of each other',
+        ok && p.x >= 0 && q.x >= 0 && p.x + p.width <= 1280 && q.x + q.width <= 1280 && inter({left: p.x, right: p.x + p.width, top: p.y, bottom: p.y + p.height}, {left: q.x, right: q.x + q.width, top: q.y, bottom: q.y + q.height}) === 0, boxes);
+      check('right edge: no page errors', errors.length === 0, errors);
       await context.close();
     }
   }
