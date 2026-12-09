@@ -9,8 +9,9 @@ progress, and the file goes straight to your browser's downloads. Powered by
 
 1. Install [Tampermonkey](https://www.tampermonkey.net/) or
    [Violentmonkey](https://violentmonkey.github.io/).
-2. Install the userscript from Greasy Fork (updates arrive automatically; the
-   link is on the project page) or from a mirror:
+2. Install the userscript from
+   [Greasy Fork](https://greasyfork.org/scripts/610011) (updates arrive
+   automatically) or from a mirror:
    - [GitHub raw](https://raw.githubusercontent.com/samrtulethtb/noadsdl-download-button/main/noadsdl-download-button.user.js)
    - [GitLab raw](https://gitlab.com/smartulethtb/noadsdl-download-button/-/raw/main/noadsdl-download-button.user.js)
 

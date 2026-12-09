@@ -21,9 +21,11 @@ const SCRIPT = fs.readFileSync(path.join(ROOT, 'noadsdl-download-button.user.js'
 // Polls every 2 s in production; the flows below run with a short interval.
 // The interval test uses the real script.
 const FAST = SCRIPT.replace('const POLL_INTERVAL_MS = 2000;', 'const POLL_INTERVAL_MS = 40;');
-// 1.0.0 ships without a Greasy Fork id (the rating note is off). The rating
-// flows run with an id filled in.
-const RATED = FAST.replace('const LISTING_URL = "";', 'const LISTING_URL = "https://greasyfork.org/scripts/123456";');
+// 1.0.2+ ships with the Greasy Fork id (610011). The "no id" variant checks
+// that the rating note stays off whenever LISTING_URL is empty.
+const RATED = FAST;
+if (!RATED.includes('const LISTING_URL = "https://greasyfork.org/scripts/610011";')) throw new Error('LISTING_URL is not the Greasy Fork id');
+const NO_LISTING = FAST.replace('const LISTING_URL = "https://greasyfork.org/scripts/610011";', 'const LISTING_URL = "";');
 const NOBSDL_FILE = process.env.NOBSDL_USERSCRIPT || '/srv/projects/nobsdl/tools/userscript/nobsdl-download-button.user.js';
 const MB = 1024 * 1024;
 let passed = 0;
@@ -471,7 +473,7 @@ async function main() {
   {
     const r = await rateNoteAfterSave({'noadsdl.savedCount': 2});
     check('the third saved file shows one rating note', r.count === 1);
-    check('the note links to the Greasy Fork feedback page in a new tab', await shadow(r.page, '.rate a').evaluate((a) => a.href === 'https://greasyfork.org/scripts/123456/feedback' && a.target === '_blank'));
+    check('the note links to the Greasy Fork feedback page in a new tab', await shadow(r.page, '.rate a').evaluate((a) => a.href === 'https://greasyfork.org/scripts/610011/feedback' && a.target === '_blank'));
     await shadow(r.page, '.rate .linkbtn').click();
     check('"Not now" removes the note and remembers it', (await shadow(r.page, '.rate').count()) === 0 && await r.page.evaluate(() => window.__gmStore['noadsdl.rateState'] === 'later' && window.__gmStore['noadsdl.savedCount'] === 3));
     await r.context.close();
@@ -506,7 +508,7 @@ async function main() {
   }
   // 1c3. The shipped 1.0.0 has no listing id: the note stays off, whatever the count, and links nowhere.
   for (const store of [{'noadsdl.savedCount': 2}, {'noadsdl.savedCount': 14, 'noadsdl.rateState': 'later'}, {'noadsdl.savedCount': 40}]) {
-    const r = await rateNoteAfterSave(store, FAST);
+    const r = await rateNoteAfterSave(store, NO_LISTING);
     check('empty LISTING_URL: no rating note after save #' + (store['noadsdl.savedCount'] + 1), r.count === 0 && (await shadow(r.page, 'a[href*="greasyfork"]').count()) === 0);
     await r.context.close();
   }

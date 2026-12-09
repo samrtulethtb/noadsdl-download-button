@@ -642,8 +642,8 @@ test("every stored value uses the noadsdl. prefix, so it never collides with ano
 test("rating note: off while LISTING_URL is empty, else after the 3rd saved file, once more after the 15th after \"Not now\", only locally", () => {
   const source = read();
   // 1.0.0 ships without a Greasy Fork listing id: the note must stay off until it is filled in.
-  assert.match(source, /const LISTING_URL = "";/);
-  assert.equal(mod.LISTING_URL, "");
+  assert.match(source, /const LISTING_URL = "https:\/\/greasyfork\.org\/scripts\/610011";/);
+  assert.equal(mod.LISTING_URL, "https://greasyfork.org/scripts/610011");
   assert.match(source, /if \(LISTING_URL && \(\(rateState === "new" && saved >= 3\) \|\| \(rateState === "later" && saved >= 15\)\)\) \{/);
   assert.match(source, /writeValue\("savedCount", saved\)/);
   assert.match(source, /const rateState = readValue\("rateState", "new"\);/);

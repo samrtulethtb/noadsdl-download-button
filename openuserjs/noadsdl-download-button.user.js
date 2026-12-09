@@ -40,7 +40,7 @@
 // @name:mr      🔥 मोफत व्हिडिओ आणि MP3 डाउनलोडर – YouTube, TikTok, Instagram, X आणि अधिक ⚡ 1080p, जाहिराती नाहीत
 // @name:ne      🔥 निःशुल्क भिडियो र MP3 डाउनलोडर – YouTube, TikTok, Instagram, X र थप ⚡ 1080p, विज्ञापन छैन
 // @namespace    https://noadsdl.com/
-// @version      1.0.1
+// @version      1.0.2
 // @description  ⚡ Free 1080p MP4 & 320kbps MP3 downloader right on the page in 2 clicks — no ads, no popups, no converter sites, no redirects. Hover any video or feed clip for real qualities, file sizes & live progress. Works on YouTube (videos & Shorts), TikTok, Instagram, X/Twitter, Facebook, Reddit, SoundCloud, OK.ru, Odysee, Bandcamp & Mixcloud via NoAdsDL. Free up to 1080p (500MB video / 100MB MP3); 2K/4K & larger files need a Supporter pass.
 // @description:ro ⚡ Descărcător gratuit MP4 1080p și MP3 320 kbps direct pe pagină, în 2 clicuri — fără reclame, fără popup-uri, fără site-uri de conversie, fără redirecturi. Treci cu mouse-ul peste un video: calități reale, mărimi, progres live. Merge pe YouTube (video și Shorts), TikTok, Instagram, X/Twitter, Facebook, Reddit, SoundCloud, OK.ru, Odysee, Bandcamp și Mixcloud prin NoAdsDL. Gratuit până la 1080p (500 MB video / 100 MB MP3); 2K/4K și fișierele mai mari cer un pass Supporter.
 // @description:es ⚡ Descargador gratis de MP4 1080p y MP3 320 kbps en la propia página, con 2 clics — sin anuncios, sin ventanas emergentes, sin webs de conversión, sin redirecciones. Pasa el ratón sobre un vídeo: calidades reales, tamaños y progreso en directo. Funciona en YouTube (vídeos y Shorts), TikTok, Instagram, X/Twitter, Facebook, Reddit, SoundCloud, OK.ru, Odysee, Bandcamp y Mixcloud con NoAdsDL. Gratis hasta 1080p (500 MB vídeo / 100 MB MP3); 2K/4K y archivos mayores requieren un pase Supporter.
@@ -148,7 +148,7 @@
   const NOADSDL_ORIGIN = "https://noadsdl.com";
   // Greasy Fork listing of this script, for the rating note. Empty until the
   // listing exists: while it is empty the note never shows.
-  const LISTING_URL = "";
+  const LISTING_URL = "https://greasyfork.org/scripts/610011";
   const CLIENT_LABEL = "userscript";
     const PAGE_TOKEN_PATH = "/api/page-token";
   const STORAGE_PREFIX = "noadsdl.";
