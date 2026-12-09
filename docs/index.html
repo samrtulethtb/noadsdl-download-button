@@ -1,0 +1,90 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>NoAdsDL Video Downloader userscript – download videos and MP3 in the page, no ads</title>
+<meta name="description" content="Free, open-source userscript that adds a Download button to YouTube, TikTok, Instagram, X, Facebook, Reddit and 5 more sites. Real qualities with real sizes, live progress, no ads, no redirects, no converter sites.">
+<link rel="canonical" href="https://samrtulethtb.github.io/noadsdl-download-button/">
+<meta property="og:title" content="NoAdsDL Video Downloader userscript">
+<meta property="og:description" content="A Download button on YouTube, TikTok, Instagram, X and 7 more sites: real qualities, real sizes, live progress, no ads.">
+<meta property="og:image" content="https://raw.githubusercontent.com/samrtulethtb/noadsdl-download-button/main/media/youtube-formats.png">
+<style>
+  :root { --bg: #090b11; --card: #121725; --text: #f1f5f9; --muted: #a3b0c5; --accent: #6862f6; --accent2: #3dd6f5; --line: rgba(148,163,184,.22); }
+  * { box-sizing: border-box; }
+  body { margin: 0; background: var(--bg); color: var(--text); font: 16px/1.6 system-ui, -apple-system, "Segoe UI", sans-serif; }
+  main { max-width: 860px; margin: 0 auto; padding: 32px 16px 56px; }
+  h1 { font-size: clamp(1.7rem, 4vw, 2.4rem); line-height: 1.2; margin: 0 0 12px; }
+  h2 { font-size: 1.25rem; margin: 36px 0 12px; }
+  p, li { color: var(--muted); }
+  strong { color: var(--text); }
+  a { color: #a5b4fc; }
+  .lead { font-size: 1.1rem; }
+  .promise { display: inline-block; margin-bottom: 14px; padding: 2px 10px; border: 1px solid var(--line); border-radius: 999px; font-size: .85rem; color: var(--muted); }
+  .cta { display: flex; flex-wrap: wrap; gap: 10px; margin: 22px 0 8px; }
+  .btn { display: inline-block; padding: 12px 18px; border-radius: 12px; font-weight: 800; text-decoration: none; color: #fff; background: linear-gradient(135deg, var(--accent), #497fee); }
+  .btn.ghost { background: transparent; border: 1px solid var(--line); color: #cbd5e1; }
+  .shot { display: block; width: 100%; height: auto; margin: 18px 0 4px; border: 1px solid var(--line); border-radius: 14px; }
+  .grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(220px, 1fr)); gap: 8px; padding: 0; list-style: none; }
+  .grid li a { display: block; padding: 10px 12px; border: 1px solid var(--line); border-radius: 10px; background: var(--card); color: var(--text); text-decoration: none; }
+  .grid li a:hover { border-color: var(--accent2); }
+  ul.features li { margin: 6px 0; }
+  footer { margin-top: 44px; padding-top: 16px; border-top: 1px solid var(--line); font-size: .9rem; color: var(--muted); }
+</style>
+</head>
+<body>
+<main>
+  <span class="promise">No ads. No redirects. No converter sites. Just download.</span>
+  <h1>NoAdsDL Video Downloader userscript</h1>
+  <p class="lead">A free, open-source userscript that puts a <strong>Download</strong> button on video pages. Pick a real quality with its file size, as MP4 video or MP3 audio, and the file goes straight to your downloads. No new tab, no popups, no ads. Version 1.0.0.</p>
+  <div class="cta">
+    <a class="btn" href="https://raw.githubusercontent.com/samrtulethtb/noadsdl-download-button/main/noadsdl-download-button.user.js">Install the userscript</a>
+    <a class="btn ghost" href="https://github.com/samrtulethtb/noadsdl-download-button">Source on GitHub</a>
+    <a class="btn ghost" href="https://noadsdl.com/">Use NoAdsDL without the script</a>
+  </div>
+  <img class="shot" src="https://raw.githubusercontent.com/samrtulethtb/noadsdl-download-button/main/media/youtube-formats.png" alt="The NoAdsDL panel on a video page: real qualities with their sizes">
+
+  <h2>What it does</h2>
+  <ul class="features">
+    <li><strong>A Download button on every video.</strong> With a mouse, pointing at a video or thumbnail (YouTube player, home, search and sidebar; X, Reddit, Instagram and Facebook feeds; TikTok, OK.ru and Odysee) shows a button that opens that exact clip.</li>
+    <li><strong>Real qualities, real sizes.</strong> Every choice comes from the actual source (for example 720p MP4 or MP3 320 kbps), listed by <a href="https://noadsdl.com/">NoAdsDL</a>, with its size when NoAdsDL has an estimate. Nothing is invented.</li>
+    <li><strong>Live progress.</strong> Queue → Download → Process → Ready, with a real percentage while NoAdsDL downloads. When it reports no percentage, the bar says so instead of faking one.</li>
+    <li><strong>In your language.</strong> The panel follows your browser: English, Chinese, Russian, Ukrainian, Spanish, Portuguese, French, German, Italian, Polish, Turkish, Indonesian, Vietnamese, Japanese and Korean.</li>
+    <li><strong>MP4 and MP3.</strong> Video qualities next to MP3 at 128, 256 and 320 kbps.</li>
+    <li><strong>Works while you scroll.</strong> On TikTok's For You feed and X timelines the button takes the clip on screen, without opening each video first.</li>
+    <li><strong>Made for phones too.</strong> A round button you can drag anywhere and a bottom sheet with big touch targets.</li>
+    <li><strong>Stays out of the way.</strong> Close the panel mid-download and it keeps going; the button shows the percentage.</li>
+  </ul>
+
+  <h2>Supported sites</h2>
+  <p>Each link opens that site's page on noadsdl.com, which also works without the script. Every site was checked with a real download on 2026-12-09.</p>
+  <ul class="grid">
+    <li><a href="https://noadsdl.com/youtube-video-download-no-ads">YouTube video downloader</a></li>
+    <li><a href="https://noadsdl.com/youtube-to-mp3">YouTube to MP3</a></li>
+    <li><a href="https://noadsdl.com/youtube-shorts-downloader">YouTube Shorts downloader</a></li>
+    <li><a href="https://noadsdl.com/youtube-playlist-downloader">YouTube playlist downloader</a></li>
+    <li><a href="https://noadsdl.com/tiktok-video-download-no-ads">TikTok video downloader</a></li>
+    <li><a href="https://noadsdl.com/instagram-video-download-no-ads">Instagram video downloader</a></li>
+    <li><a href="https://noadsdl.com/facebook-video-downloader">Facebook video downloader</a></li>
+    <li><a href="https://noadsdl.com/reddit-video-downloader">Reddit video downloader</a></li>
+    <li><a href="https://noadsdl.com/twitter-video-downloader">Twitter/X video downloader</a></li>
+    <li><a href="https://noadsdl.com/soundcloud-to-mp3">SoundCloud to MP3</a></li>
+  </ul>
+  <p>OK.ru and Odysee videos, and Bandcamp and Mixcloud as MP3, work through the <a href="https://noadsdl.com/universal-video-download-no-ads">universal video downloader</a>. YouTube playlists and live streams open NoAdsDL's own page.</p>
+
+  <h2>Install</h2>
+  <ol>
+    <li>Install <a href="https://www.tampermonkey.net/">Tampermonkey</a> or <a href="https://violentmonkey.github.io/">Violentmonkey</a>.</li>
+    <li>Open the <a href="https://raw.githubusercontent.com/samrtulethtb/noadsdl-download-button/main/noadsdl-download-button.user.js">userscript file</a> and press Install.</li>
+  </ol>
+
+  <h2>Privacy</h2>
+  <p>The script talks only to noadsdl.com (and dl.noadsdl.com to follow a Supporter download), and only after you click. Each request carries the label <code>X-NoAdsDL-Client: userscript</code> and nothing about you. It contains no analytics, ads or tracking code, and stores only whether you minimized the button, where you dragged it, whether the buttons on videos are on, and a count of saved files. The source is readable and unminified (MIT).</p>
+
+  <footer>
+    Most downloads are free, up to 1080p; higher resolutions and files over the free size limits (500 MB video, 100 MB MP3) need a paid <a href="https://noadsdl.com/supporter">NoAdsDL Supporter pass</a>. Download only media you are allowed to save.<br>
+    <a href="https://noadsdl.com/">noadsdl.com</a> · <a href="https://gitlab.com/smartulethtb/noadsdl-download-button">GitLab mirror</a> · <a href="https://github.com/samrtulethtb/noadsdl-download-button">GitHub</a>
+  </footer>
+</main>
+</body>
+</html>

@@ -1,0 +1,29 @@
+{
+  "name": "noadsdl-download-button",
+  "version": "1.0.0",
+  "private": true,
+  "description": "NoAdsDL Video Downloader userscript: in-page MP4/MP3 downloads with real formats and live progress",
+  "scripts": {
+    "test": "node --check noadsdl-download-button.user.js && node --test test/userscript.test.mjs",
+    "test:browser": "node test/browser.test.js"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/samrtulethtb/noadsdl-download-button.git"
+  },
+  "keywords": [
+    "userscript",
+    "tampermonkey",
+    "violentmonkey",
+    "noadsdl"
+  ],
+  "author": "NoAdsDL",
+  "license": "MIT",
+  "bugs": {
+    "url": "https://github.com/samrtulethtb/noadsdl-download-button/issues"
+  },
+  "homepage": "https://noadsdl.com/",
+  "devDependencies": {
+    "playwright": "^1.61.0"
+  }
+}
