@@ -40,7 +40,7 @@
 // @name:mr      🔥 मोफत व्हिडिओ आणि MP3 डाउनलोडर – YouTube, TikTok, Instagram, X आणि अधिक ⚡ 1080p, जाहिराती नाहीत
 // @name:ne      🔥 निःशुल्क भिडियो र MP3 डाउनलोडर – YouTube, TikTok, Instagram, X र थप ⚡ 1080p, विज्ञापन छैन
 // @namespace    https://noadsdl.com/
-// @version      1.0.2
+// @version      1.1.0
 // @description  ⚡ Free 1080p MP4 & 320kbps MP3 downloader right on the page in 2 clicks — no ads, no popups, no converter sites, no redirects. Hover any video or feed clip for real qualities, file sizes & live progress. Works on YouTube (videos & Shorts), TikTok, Instagram, X/Twitter, Facebook, Reddit, SoundCloud, OK.ru, Odysee, Bandcamp & Mixcloud via NoAdsDL. Free up to 1080p (500MB video / 100MB MP3); 2K/4K & larger files need a Supporter pass.
 // @description:ro ⚡ Descărcător gratuit MP4 1080p și MP3 320 kbps direct pe pagină, în 2 clicuri — fără reclame, fără popup-uri, fără site-uri de conversie, fără redirecturi. Treci cu mouse-ul peste un video: calități reale, mărimi, progres live. Merge pe YouTube (video și Shorts), TikTok, Instagram, X/Twitter, Facebook, Reddit, SoundCloud, OK.ru, Odysee, Bandcamp și Mixcloud prin NoAdsDL. Gratuit până la 1080p (500 MB video / 100 MB MP3); 2K/4K și fișierele mai mari cer un pass Supporter.
 // @description:es ⚡ Descargador gratis de MP4 1080p y MP3 320 kbps en la propia página, con 2 clics — sin anuncios, sin ventanas emergentes, sin webs de conversión, sin redirecciones. Pasa el ratón sobre un vídeo: calidades reales, tamaños y progreso en directo. Funciona en YouTube (vídeos y Shorts), TikTok, Instagram, X/Twitter, Facebook, Reddit, SoundCloud, OK.ru, Odysee, Bandcamp y Mixcloud con NoAdsDL. Gratis hasta 1080p (500 MB vídeo / 100 MB MP3); 2K/4K y archivos mayores requieren un pase Supporter.
@@ -117,7 +117,9 @@
 // - With a mouse, a "Download" button appears on the video or thumbnail under
 //   the pointer; it only reads the page (the thumbnail's link, the post around
 //   the video). "Turn the buttons on videos on/off" in the userscript
-//   manager's menu hides them.
+//   manager's menu hides them; "Subtle mode" there makes them a
+//   small icon and hides the corner button on pages with a video the icon
+//   works on.
 // - Nothing is requested until you open the panel. Then the public media URL
 //   is sent to https://noadsdl.com only, to list its real formats: the page's
 //   own URL, or on a feed (TikTok For You, X, Reddit,
@@ -135,7 +137,7 @@
 //   again (for up to 2 hours), so a pass bought there shows at once; "Already
 //   paid? Refresh" does the same by hand. The script stores no key, cookie or
 //   history; only whether you collapsed the widget, where you dragged it,
-//   whether buttons on videos are on, how many files it has saved and
+//   whether the buttons on videos and subtle mode are on, how many files it has saved and
 //   how you answered the rating note
 //   (GM_setValue, never sent anywhere; the keys start with "noadsdl." so the
 //   other downloader userscript, if you have it too, never shares them).
@@ -206,8 +208,7 @@
     "Download this video with NoAdsDL", "Can’t reach NoAdsDL. Check your connection.",
     "NoAdsDL took too long to answer. Try again.", "NoAdsDL couldn’t process this link.",
     "NoAdsDL isn’t available in your country.", "NoAdsDL returned an unexpected answer. Try again.",
-    "NoAdsDL returned an unexpected file link.", "{0} feed", "NoAdsDL: turn the buttons on videos on/off",
-    "Download progress", "Already paid? Refresh", "Didn’t start? Get the file again",
+    "NoAdsDL returned an unexpected file link.", "{0} feed", "NoAdsDL: turn the buttons on videos on/off", "NoAdsDL: subtle mode on/off (small icon, no corner button)", "Download progress", "Already paid? Refresh", "Didn’t start? Get the file again",
   ];
   const UI_TEXT = {
     "zh-CN": [
@@ -219,7 +220,7 @@
       "哪个片段？", "这不是支持的视频链接。", "{0} 没有显示此页面正在播放哪个片段。请在该片段上点按 分享 → 复制链接，然后粘贴到这里：", "请滚动到片段出现在屏幕上后重试，或粘贴其链接：", "前往",
       "视频链接", "时间比平时长。请重试或在 NoAdsDL 上打开。", "好用吗？快速评分可以帮助其他人找到它。", "评分 ★", "以后再说", "用 NoAdsDL 下载此视频",
       "无法连接 NoAdsDL。请检查网络连接。", "NoAdsDL 响应超时。请重试。", "NoAdsDL 无法处理此链接。", "NoAdsDL 在你所在的国家/地区不可用。",
-      "NoAdsDL 返回了意外的响应。请重试。", "NoAdsDL 返回了意外的文件链接。", "{0} 信息流", "NoAdsDL: 开启/关闭视频上的按钮", "下载进度", "已付款？刷新",
+      "NoAdsDL 返回了意外的响应。请重试。", "NoAdsDL 返回了意外的文件链接。", "{0} 信息流", "NoAdsDL: 开启/关闭视频上的按钮", "NoAdsDL: 开启/关闭简洁模式（小图标，无角落按钮）", "下载进度", "已付款？刷新",
       "没有开始下载？重新获取文件",
     ],
     "zh-TW": [
@@ -231,7 +232,7 @@
       "在 NoAdsDL 開啟 ↗", "哪個片段？", "這不是支援的影片連結。", "{0} 沒有顯示此頁面正在播放哪個片段。請在該片段上點按 分享 → 複製連結，然後貼到這裡：",
       "請捲動到片段出現在螢幕上後重試，或貼上其連結：", "前往", "影片連結", "時間比平常長。請重試或在 NoAdsDL 上開啟。", "好用嗎？快速評分能幫助其他人找到它。", "評分 ★", "以後再說",
       "用 NoAdsDL 下載此影片", "無法連線至 NoAdsDL。請檢查網路連線。", "NoAdsDL 回應逾時。請重試。", "NoAdsDL 無法處理此連結。",
-      "NoAdsDL 在你所在的國家/地區無法使用。", "NoAdsDL 傳回了非預期的回應。請重試。", "NoAdsDL 傳回了非預期的檔案連結。", "{0} 動態", "NoAdsDL: 開啟/關閉影片上的按鈕", "下載進度",
+      "NoAdsDL 在你所在的國家/地區無法使用。", "NoAdsDL 傳回了非預期的回應。請重試。", "NoAdsDL 傳回了非預期的檔案連結。", "{0} 動態", "NoAdsDL: 開啟/關閉影片上的按鈕", "NoAdsDL: 開啟/關閉簡潔模式（小圖示，無角落按鈕）", "下載進度",
       "已付款？重新整理",
       "沒有開始下載？重新取得檔案",
     ],
@@ -254,7 +255,7 @@
       "Скачать это видео через NoAdsDL", "Нет связи с NoAdsDL. Проверьте подключение.",
       "NoAdsDL слишком долго не отвечает. Попробуйте снова.", "NoAdsDL не удалось обработать эту ссылку.",
       "NoAdsDL недоступен в вашей стране.", "NoAdsDL вернул неожиданный ответ. Попробуйте снова.",
-      "NoAdsDL вернул неожиданную ссылку на файл.", "Лента {0}", "NoAdsDL: Включить/выключить кнопки на видео",
+      "NoAdsDL вернул неожиданную ссылку на файл.", "Лента {0}", "NoAdsDL: Включить/выключить кнопки на видео", "NoAdsDL: Включить/выключить незаметный режим (значок, без кнопки в углу)",
       "Ход загрузки", "Уже оплатили? Обновить",
       "Загрузка не началась? Получить файл снова",
     ],
@@ -278,7 +279,7 @@
       "Завантажити це відео через NoAdsDL", "Немає зв’язку з NoAdsDL. Перевірте підключення.",
       "NoAdsDL занадто довго не відповідає. Спробуйте ще раз.", "NoAdsDL не вдалося обробити це посилання.",
       "NoAdsDL недоступний у вашій країні.", "NoAdsDL повернув неочікувану відповідь. Спробуйте ще раз.",
-      "NoAdsDL повернув неочікуване посилання на файл.", "Стрічка {0}", "NoAdsDL: Увімкнути/вимкнути кнопки на відео",
+      "NoAdsDL повернув неочікуване посилання на файл.", "Стрічка {0}", "NoAdsDL: Увімкнути/вимкнути кнопки на відео", "NoAdsDL: Увімкнути/вимкнути непомітний режим (значок, без кнопки в кутку)",
       "Хід завантаження", "Уже оплатили? Оновити",
       "Завантаження не почалося? Отримати файл знову",
     ],
@@ -303,7 +304,7 @@
       "NoAdsDL tardó demasiado en responder. Inténtalo de nuevo.", "NoAdsDL no pudo procesar este enlace.",
       "NoAdsDL no está disponible en tu país.", "NoAdsDL devolvió una respuesta inesperada. Inténtalo de nuevo.",
       "NoAdsDL devolvió un enlace de archivo inesperado.", "Feed de {0}",
-      "NoAdsDL: Activar/desactivar los botones en los vídeos", "Progreso de la descarga", "¿Ya pagaste? Actualizar",
+      "NoAdsDL: Activar/desactivar los botones en los vídeos", "NoAdsDL: Activar/desactivar el modo discreto (icono pequeño, sin botón en la esquina)", "Progreso de la descarga", "¿Ya pagaste? Actualizar",
       "¿No empezó? Obtener el archivo otra vez",
     ],
     "pt": [
@@ -325,7 +326,7 @@
       "Baixar este vídeo com o NoAdsDL", "Não foi possível conectar ao NoAdsDL. Verifique sua conexão.",
       "O NoAdsDL demorou demais para responder. Tente de novo.", "O NoAdsDL não conseguiu processar este link.",
       "O NoAdsDL não está disponível no seu país.", "O NoAdsDL retornou uma resposta inesperada. Tente de novo.",
-      "O NoAdsDL retornou um link de arquivo inesperado.", "Feed do {0}", "NoAdsDL: Ativar/desativar os botões nos vídeos",
+      "O NoAdsDL retornou um link de arquivo inesperado.", "Feed do {0}", "NoAdsDL: Ativar/desativar os botões nos vídeos", "NoAdsDL: Ativar/desativar o modo discreto (ícone pequeno, sem botão no canto)",
       "Progresso do download", "Já pagou? Atualizar",
       "Não começou? Obter o ficheiro novamente",
     ],
@@ -349,7 +350,7 @@
       "Télécharger cette vidéo avec NoAdsDL", "Impossible de joindre NoAdsDL. Vérifiez votre connexion.",
       "NoAdsDL a mis trop de temps à répondre. Réessayez.", "NoAdsDL n’a pas pu traiter ce lien.",
       "NoAdsDL n’est pas disponible dans votre pays.", "NoAdsDL a renvoyé une réponse inattendue. Réessayez.",
-      "NoAdsDL a renvoyé un lien de fichier inattendu.", "Fil {0}", "NoAdsDL: Activer/désactiver les boutons sur les vidéos",
+      "NoAdsDL a renvoyé un lien de fichier inattendu.", "Fil {0}", "NoAdsDL: Activer/désactiver les boutons sur les vidéos", "NoAdsDL: Activer/désactiver le mode discret (petite icône, sans bouton dans le coin)",
       "Progression du téléchargement", "Déjà payé ? Actualiser",
       "Rien ne s’est lancé ? Obtenir à nouveau le fichier",
     ],
@@ -375,7 +376,7 @@
       "NoAdsDL hat zu lange gebraucht. Versuche es erneut.", "NoAdsDL konnte diesen Link nicht verarbeiten.",
       "NoAdsDL ist in deinem Land nicht verfügbar.",
       "NoAdsDL hat eine unerwartete Antwort geliefert. Versuche es erneut.",
-      "NoAdsDL hat einen unerwarteten Dateilink geliefert.", "{0}-Feed", "NoAdsDL: Buttons auf Videos ein/aus",
+      "NoAdsDL hat einen unerwarteten Dateilink geliefert.", "{0}-Feed", "NoAdsDL: Buttons auf Videos ein/aus", "NoAdsDL: Dezenter Modus ein/aus (kleines Symbol, keine Schaltfläche in der Ecke)",
       "Download-Fortschritt", "Schon bezahlt? Aktualisieren",
       "Nichts passiert? Datei erneut holen",
     ],
@@ -398,7 +399,7 @@
       "Scarica questo video con NoAdsDL", "Impossibile raggiungere NoAdsDL. Controlla la connessione.",
       "NoAdsDL ha impiegato troppo a rispondere. Riprova.", "NoAdsDL non è riuscito a elaborare questo link.",
       "NoAdsDL non è disponibile nel tuo paese.", "NoAdsDL ha restituito una risposta inattesa. Riprova.",
-      "NoAdsDL ha restituito un link al file inatteso.", "Feed di {0}", "NoAdsDL: Attiva/disattiva i pulsanti sui video",
+      "NoAdsDL ha restituito un link al file inatteso.", "Feed di {0}", "NoAdsDL: Attiva/disattiva i pulsanti sui video", "NoAdsDL: Attiva/disattiva la modalità discreta (icona piccola, nessun pulsante nell’angolo)",
       "Avanzamento del download", "Hai già pagato? Aggiorna",
       "Non è partito? Ottieni di nuovo il file",
     ],
@@ -422,7 +423,7 @@
       "Pobierz to wideo przez NoAdsDL", "Brak połączenia z NoAdsDL. Sprawdź połączenie.",
       "NoAdsDL odpowiadał zbyt długo. Spróbuj ponownie.", "NoAdsDL nie mógł przetworzyć tego linku.",
       "NoAdsDL nie jest dostępny w Twoim kraju.", "NoAdsDL zwrócił nieoczekiwaną odpowiedź. Spróbuj ponownie.",
-      "NoAdsDL zwrócił nieoczekiwany link do pliku.", "Kanał {0}", "NoAdsDL: Włącz/wyłącz przyciski na filmach",
+      "NoAdsDL zwrócił nieoczekiwany link do pliku.", "Kanał {0}", "NoAdsDL: Włącz/wyłącz przyciski na filmach", "NoAdsDL: Włącz/wyłącz tryb dyskretny (mała ikona, bez przycisku w rogu)",
       "Postęp pobierania", "Już zapłacone? Odśwież",
       "Nie ruszyło? Pobierz plik ponownie",
     ],
@@ -446,7 +447,7 @@
       "Bu videoyu NoAdsDL ile indir", "NoAdsDL'ye ulaşılamıyor. Bağlantınızı kontrol edin.",
       "NoAdsDL çok geç yanıt verdi. Tekrar deneyin.", "NoAdsDL bu bağlantıyı işleyemedi.",
       "NoAdsDL ülkenizde kullanılamıyor.", "NoAdsDL beklenmeyen bir yanıt verdi. Tekrar deneyin.",
-      "NoAdsDL beklenmeyen bir dosya bağlantısı verdi.", "{0} akışı", "NoAdsDL: Videolardaki düğmeleri aç/kapat",
+      "NoAdsDL beklenmeyen bir dosya bağlantısı verdi.", "{0} akışı", "NoAdsDL: Videolardaki düğmeleri aç/kapat", "NoAdsDL: Sade modu aç/kapat (küçük simge, köşede düğme yok)",
       "İndirme ilerlemesi", "Ödeme yaptınız mı? Yenile",
       "Başlamadı mı? Dosyayı yeniden al",
     ],
@@ -469,7 +470,7 @@
       "Unduh video ini dengan NoAdsDL", "Tidak dapat terhubung ke NoAdsDL. Periksa koneksi Anda.",
       "NoAdsDL terlalu lama merespons. Coba lagi.", "NoAdsDL tidak dapat memproses tautan ini.",
       "NoAdsDL tidak tersedia di negara Anda.", "NoAdsDL memberikan respons yang tidak terduga. Coba lagi.",
-      "NoAdsDL memberikan tautan file yang tidak terduga.", "Feed {0}", "NoAdsDL: Aktifkan/nonaktifkan tombol pada video",
+      "NoAdsDL memberikan tautan file yang tidak terduga.", "Feed {0}", "NoAdsDL: Aktifkan/nonaktifkan tombol pada video", "NoAdsDL: Aktifkan/nonaktifkan mode ringkas (ikon kecil, tanpa tombol di sudut)",
       "Progres unduhan", "Sudah bayar? Muat ulang",
       "Tidak mulai? Ambil file lagi",
     ],
@@ -491,7 +492,7 @@
       "Tải video này bằng NoAdsDL", "Không kết nối được NoAdsDL. Hãy kiểm tra kết nối.",
       "NoAdsDL phản hồi quá lâu. Hãy thử lại.", "NoAdsDL không xử lý được liên kết này.",
       "NoAdsDL không khả dụng ở quốc gia của bạn.", "NoAdsDL trả về phản hồi không mong đợi. Hãy thử lại.",
-      "NoAdsDL trả về liên kết tệp không mong đợi.", "Bảng tin {0}", "NoAdsDL: Bật/tắt nút trên video", "Tiến trình tải",
+      "NoAdsDL trả về liên kết tệp không mong đợi.", "Bảng tin {0}", "NoAdsDL: Bật/tắt nút trên video", "NoAdsDL: Bật/tắt chế độ tối giản (biểu tượng nhỏ, không có nút ở góc)", "Tiến trình tải",
       "Đã thanh toán? Làm mới",
       "Không bắt đầu? Lấy lại tệp",
     ],
@@ -508,7 +509,7 @@
       "うまく動いていますか？評価をいただくと、ほかの人が見つけやすくなります。", "評価する ★", "今はしない", "この動画を NoAdsDL でダウンロード",
       "NoAdsDL に接続できません。接続を確認してください。", "NoAdsDL の応答に時間がかかりすぎました。もう一度お試しください。", "NoAdsDL はこのリンクを処理できませんでした。",
       "NoAdsDL はお住まいの国では利用できません。", "NoAdsDL から予期しない応答がありました。もう一度お試しください。", "NoAdsDL から予期しないファイルリンクが返されました。",
-      "{0} のフィード", "NoAdsDL: 動画上のボタンをオン/オフ", "ダウンロードの進行状況", "支払い済みですか？更新",
+      "{0} のフィード", "NoAdsDL: 動画上のボタンをオン/オフ", "NoAdsDL: 控えめモードをオン/オフ（小さいアイコン、隅のボタンなし）", "ダウンロードの進行状況", "支払い済みですか？更新",
       "始まらない場合：ファイルをもう一度取得",
     ],
     "ko": [
@@ -524,7 +525,7 @@
       "잘 작동하나요? 간단한 평가가 다른 사람들이 찾는 데 도움이 됩니다. ", "평가하기 ★", "나중에", "이 동영상을 NoAdsDL로 다운로드",
       "NoAdsDL에 연결할 수 없습니다. 연결을 확인하세요.", "NoAdsDL 응답이 너무 오래 걸렸습니다. 다시 시도하세요.", "NoAdsDL이 이 링크를 처리하지 못했습니다.",
       "NoAdsDL은 현재 국가에서 사용할 수 없습니다.", "NoAdsDL이 예상치 못한 응답을 보냈습니다. 다시 시도하세요.", "NoAdsDL이 예상치 못한 파일 링크를 보냈습니다.",
-      "{0} 피드", "NoAdsDL: 동영상 위 버튼 켜기/끄기", "다운로드 진행률", "이미 결제하셨나요? 새로고침",
+      "{0} 피드", "NoAdsDL: 동영상 위 버튼 켜기/끄기", "NoAdsDL: 간결 모드 켜기/끄기(작은 아이콘, 모서리 버튼 없음)", "다운로드 진행률", "이미 결제하셨나요? 새로고침",
       "시작되지 않았나요? 파일 다시 받기",
     ],
   };
@@ -998,6 +999,22 @@
     return null;
   }
 
+  // Is there a video on this page that the button under the mouse works on?
+  // Subtle mode hides the corner button only then: a login wall, a player in
+  // a frame, an audio page or a clip whose link can't be read keeps it.
+  function pageVideoReady(doc) {
+    for (const node of doc.querySelectorAll("video, shreddit-player, shreddit-player-2, #movie_player, #shorts-player")) {
+      const rect = node.getBoundingClientRect();
+      if (!bigEnough(rect) || getComputedStyle(node).visibility !== "visible") continue;
+      const url = videoTargetUrl(node, doc);
+      // The page's own player counts while scrolled away; a clip of a feed
+      // only while it is on screen.
+      const onScreen = rect.bottom > 0 && rect.right > 0 && rect.top < window.innerHeight && rect.left < window.innerWidth;
+      if (url && (onScreen || url === singleVideoUrl(doc.location.href))) return true;
+    }
+    return false;
+  }
+
   function sourceUrlFor(currentUrl, matchedPage) {
     if (matchedPage.workflow === "playlist" && matchedPage.listId) {
       const normalized = new URL("https://www.youtube.com/playlist");
@@ -1414,6 +1431,7 @@
     .fab { position: relative; width: 56px; height: 56px; padding: 0; border-radius: 50%; font-size: 15px; font-weight: 850; touch-action: none; user-select: none; -webkit-user-select: none; box-shadow: 0 10px 28px rgba(0,0,0,.45), 0 0 0 1px rgba(255,255,255,.12) inset; }
     .fab .ico { font-size: 24px; line-height: 1; }
     .fab.ring::before { content: ""; position: absolute; inset: -4px; border-radius: 50%; background: conic-gradient(#3dd6f5 calc(var(--p, 0) * 1turn), rgba(148,163,184,.25) 0); -webkit-mask: radial-gradient(farthest-side, transparent calc(100% - 4px), #000 calc(100% - 3px)); mask: radial-gradient(farthest-side, transparent calc(100% - 4px), #000 calc(100% - 3px)); }
+    .root.quiet .dock { visibility: hidden; }
     .root.compact.open .dock { display: none; }
     .root.compact .dock { padding: 0; border: 0; background: transparent; box-shadow: none; backdrop-filter: none; -webkit-backdrop-filter: none; }
     .root.compact .panel { position: fixed; left: 0; right: 0; top: auto; bottom: 0; width: auto; max-height: min(82vh, 640px); max-height: min(82dvh, 640px); border-radius: 20px 20px 0 0; border-bottom: 0; padding-bottom: env(safe-area-inset-bottom, 0px); }
@@ -1513,7 +1531,12 @@
     try { return window.matchMedia("(max-width: 640px), (pointer: coarse) and (max-width: 1024px)").matches; } catch (_) { return false; }
   }
 
-  function makeWidget(matchedPage, currentUrl) {
+  // `cornerOff()`: subtle mode hides the corner button here. The dock then
+  // shows only a download whose panel was closed: its progress, and for
+  // DONE_VISIBLE_MS its result (save again, another format).
+  const DONE_VISIBLE_MS = 20 * 1000;
+
+  function makeWidget(matchedPage, currentUrl, cornerOff) {
     const host = el("div", {id: WIDGET_ID, "data-platform": matchedPage.platform, "data-workflow": matchedPage.workflow, [STACKS_ATTR]: "1"});
     for (const [prop, value] of [["position", "fixed"], ["display", "block"], ["z-index", "2147483647"]]) {
       host.style.setProperty(prop, value, "important");
@@ -1525,7 +1548,7 @@
     const inPage = !siteOnly(matchedPage) && !!gmRequestFunction();
     const state = {
       busy: false, keepView: false, open: false, collapsed: readCollapsed(), token: 0, info: null, choices: null,
-      dockLabel: "", progress: null, primaryButton: null, dragged: false, tapAt: 0, flashTimer: 0,
+      dockLabel: "", progress: null, primaryButton: null, dragged: false, tapAt: 0, flashTimer: 0, doneAt: 0,
       supporterCheckSince: 0, supporterCheckAt: 0,
       // What the panel works on: the page itself, or on a feed the clip
       // picked when the panel opens (or a pasted link).
@@ -1648,9 +1671,15 @@
       else button.style.removeProperty("--p");
     }
 
+    const working = () => state.busy || Date.now() - state.doneAt < DONE_VISIBLE_MS;
+    function paintQuiet() {
+      root.classList.toggle("quiet", cornerOff() && (state.open || !working()));
+    }
+
     function renderDock() {
       dock.replaceChildren();
       state.primaryButton = null;
+      paintQuiet();
       place();
       if (compactUi()) {
         state.primaryButton = el("button", {
@@ -1663,7 +1692,7 @@
         paintFab();
         return;
       }
-      if (state.collapsed) {
+      if (state.collapsed && !cornerOff()) {
         dock.style.padding = "0";
         dock.style.border = "0";
         dock.style.background = "transparent";
@@ -1986,6 +2015,7 @@
             if (!fileUrl) throw Object.assign(new Error(t("NoAdsDL returned an unexpected file link.")), {status: 0});
             setPhase("ready", null);
             state.busy = false;
+            state.doneAt = Date.now();
             saveFile(fileUrl, extra, choice);
             return;
           }
@@ -2067,7 +2097,7 @@
       if (!state.dockSaved && !state.open) place();
     }
 
-    host.__noadsdl = {isBusy: () => state.busy, isOpen: () => state.open, open: openPanel, relayout, onReturn, restack};
+    host.__noadsdl = {isBusy: () => state.busy, isWorking: working, paintQuiet, isOpen: () => state.open, open: openPanel, relayout, onReturn, restack};
     return host;
   }
 
@@ -2077,11 +2107,32 @@
     .hv .ico { font-size: 17px; }
     .hv:hover { filter: brightness(1.1); transform: translateY(-1px); }
     .hv:focus-visible { outline: 3px solid #f8b84e; outline-offset: 2px; }
+    .hv svg { display: none; flex: none; width: 16px; height: 16px; }
+    .hv.small { box-sizing: border-box; height: 32px; min-width: 32px; padding: 0 7px; border-color: rgba(255,255,255,.3); border-radius: 16px; background: rgba(15,23,42,.62); font-weight: 700; opacity: .85; box-shadow: 0 2px 8px rgba(0,0,0,.35); }
+    .hv.small svg { display: block; }
+    .hv.small .ico, .hv.small .lbl { display: none; }
+    .hv.small .lbl { padding-right: 4px; white-space: nowrap; }
+    .hv.small:hover, .hv.small:focus-visible { opacity: 1; background: rgba(15,23,42,.92); border-color: rgba(255,255,255,.55); filter: none; transform: none; }
+    .hv.small:hover .lbl, .hv.small:focus-visible .lbl, .hv.small.grown .lbl { display: inline; }
     @media (prefers-reduced-motion: reduce) { .hv { transition: none; } }
   `;
 
+  // Subtle mode (off by default): a small icon on videos and no corner button.
+  const subtle = () => readValue("subtle", false) === true;
+
+  function downloadIcon() {
+    const node = (tag, attrs) => {
+      const n = document.createElementNS("http://www.w3.org/2000/svg", tag);
+      for (const [name, value] of Object.entries(attrs)) n.setAttribute(name, value);
+      return n;
+    };
+    const svg = node("svg", {viewBox: "0 0 24 24", fill: "none", stroke: "currentColor", "stroke-width": "2.4", "stroke-linecap": "round", "stroke-linejoin": "round", "aria-hidden": "true"});
+    svg.append(node("path", {d: "M12 4v11"}), node("path", {d: "M7.5 11.5L12 16l4.5-4.5"}), node("path", {d: "M5 20h14"}));
+    return svg;
+  }
+
   // The floating "⬇ Download" button shown on the video or thumbnail under
-  // the mouse (see inlineTarget). One button for the whole page, placed at
+  // the mouse (see inlineTarget), or a small icon in subtle mode. One button for the whole page, placed at
   // the top-left corner of what it is for.
   function makeInlineButton(onPick) {
     const host = el("div", {id: INLINE_ID, [STACKS_ATTR]: "1"});
@@ -2090,8 +2141,22 @@
     }
     const shadow = host.attachShadow({mode: "open"});
     const button = el("button", {class: "hv", type: "button", title: t("Download this video with NoAdsDL"), "aria-label": t("Download this video with NoAdsDL")},
-      [el("span", {class: "ico", "aria-hidden": "true", text: "⬇"}), el("span", {text: t("Download")})]);
+      [el("span", {class: "ico", "aria-hidden": "true", text: "⬇"}), downloadIcon(), el("span", {class: "lbl", text: t("Download")})]);
     shadow.append(el("style", {text: INLINE_STYLE}), button);
+    // The small icon grows to show its text: its place leaves room for that.
+    let grownWidth = 0;
+    function smallWidth() {
+      if (!grownWidth) {
+        if (!host.isConnected && document.body) document.body.appendChild(host);
+        host.style.setProperty("display", "block", "important");
+        button.classList.add("grown");
+        grownWidth = button.offsetWidth;
+        button.classList.remove("grown");
+      }
+      return grownWidth;
+    }
+    const restyle = () => button.classList.toggle("small", subtle());
+    restyle();
     const cache = new WeakMap();
     let current = null;
     let hideTimer = 0;
@@ -2132,7 +2197,7 @@
     // button that is really showing there (a hidden one has no size) is not
     // covered: this one goes right of it, or left of it at the window's edge.
     function position(found) {
-      const width = (host.shadowRoot.querySelector("button") || {}).offsetWidth || 104;
+      const width = (button.classList.contains("small") && smallWidth()) || button.offsetWidth || 104;
       const height = (host.shadowRoot.querySelector("button") || {}).offsetHeight || 38;
       const maxLeft = Math.max(4, window.innerWidth - width - 4);
       const topPx = Math.max(4, Math.min(found.rect.top + 8, window.innerHeight - 46));
@@ -2172,6 +2237,7 @@
     document.documentElement.addEventListener("mouseleave", onLeave);
     return {
       host,
+      restyle,
       destroy() {
         hide();
         document.removeEventListener("mousemove", onMove, {capture: true});
@@ -2192,6 +2258,28 @@
     let signature = "";
     let seenAt = 0;
     let probe = {el: null, at: 0, ok: false};
+    let inline = null;
+    // Subtle mode: whether the corner button is hidden on this page right now.
+    // It comes back when no usable video was seen for CORNER_WAIT_MS, so a
+    // page that is still loading doesn't flash it. Never hidden without a
+    // mouse, or without in-page downloads (its links are the only MP3 choice).
+    const CORNER_WAIT_MS = 4000;
+    let cornerHidden = false;
+    let readyAt = 0;
+    let readyHref = "";
+    const cornerOff = () => cornerHidden;
+
+    function updateCorner(matchedPage, href) {
+      if (!inline || !subtle() || !hoverDevice() || !gmRequestFunction()) {
+        cornerHidden = false;
+        return false;
+      }
+      const playlistPage = Boolean(matchedPage) && matchedPage.workflow === "playlist" && new URL(href).pathname.toLowerCase() !== "/watch";
+      if (readyHref !== href || pageVideoReady(document)) readyAt = Date.now();
+      readyHref = href;
+      cornerHidden = !playlistPage && (!matchedPage || Date.now() - readyAt < CORNER_WAIT_MS);
+      return true;
+    }
 
     // A running download or an open panel stays on screen until it is done
     // or closed, even when the page navigates or the clip scrolls away.
@@ -2217,6 +2305,12 @@
           if (Date.now() - seenAt < 2500) matchedPage = feed;
         }
       }
+      const subtleOn = updateCorner(matchedPage, currentUrl);
+      if (inline) inline.restyle();
+      if (widget && widget.__noadsdl) widget.__noadsdl.paintQuiet();
+      // A finished download stays reachable, also after going to another page.
+      if (subtleOn && widget && widget.isConnected && widget.__noadsdl && widget.__noadsdl.isWorking()) return;
+      if (cornerHidden) matchedPage = null;
       if (!matchedPage) {
         if (widget && !pinned()) {
           widget.remove();
@@ -2229,7 +2323,7 @@
       if (!widget || signature !== nextSignature) {
         if (pinned()) return;
         if (widget) widget.remove();
-        widget = makeWidget(matchedPage, currentUrl);
+        widget = makeWidget(matchedPage, currentUrl, cornerOff);
         signature = nextSignature;
       }
       if (!widget.isConnected && document.body) document.body.appendChild(widget);
@@ -2249,13 +2343,12 @@
         return;
       }
       if (widget) widget.remove();
-      widget = makeWidget(matched, url);
+      widget = makeWidget(matched, url, cornerOff);
       signature = "picked|" + url;
       if (document.body) document.body.appendChild(widget);
       widget.__noadsdl.open();
     }
 
-    let inline = null;
     const inlineWanted = () => readValue("videoButtons", true) !== false;
     if (hoverDevice() && inlineWanted()) inline = makeInlineButton(openTarget);
     if (typeof GM_registerMenuCommand === "function") {
@@ -2265,7 +2358,20 @@
           writeValue("videoButtons", on);
           if (inline) { inline.destroy(); inline = null; }
           if (on && hoverDevice()) inline = makeInlineButton(openTarget);
+          sync();
         });
+        if (hoverDevice()) {
+          GM_registerMenuCommand(t("NoAdsDL: subtle mode on/off (small icon, no corner button)"), () => {
+            const on = !subtle();
+            writeValue("subtle", on);
+            // The icon on videos is all that is left, so it has to be on.
+            if (on && !inline) {
+              writeValue("videoButtons", true);
+              inline = makeInlineButton(openTarget);
+            }
+            sync();
+          });
+        }
       } catch (_) { /* optional */ }
     }
 
@@ -2284,7 +2390,7 @@
     NOADSDL_ORIGIN, LISTING_URL, VIDEO_AUDIO, pageFor, realYoutubePlaylist, sourceUrlFor, targetUrl,
     normalizeChoices, downloadParams, progressView, safeFileUrl, safeStatusPath, formatSize,
     feedPageFor, findFeedTarget, readDock, singleVideoUrl, t, setLocale, pickLocale, UI_KEYS, UI_TEXT,
-    parseSizeMb, normalizeStatus, apiGet, apiGetWithToken, requestUrl, siteOnly, mergeProgress, inlineTarget,
+    parseSizeMb, normalizeStatus, apiGet, apiGetWithToken, requestUrl, siteOnly, mergeProgress, inlineTarget, pageVideoReady,
   };
   if (typeof module === "object" && module.exports) {
     module.exports = api;

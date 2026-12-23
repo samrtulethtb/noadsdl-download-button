@@ -31,7 +31,8 @@ open NoAdsDL's own page instead.
 - ⬇️ **A Download button on every video** (with a mouse): the YouTube player,
   home, search and sidebar thumbnails, videos in X, Reddit, Instagram and
   Facebook feeds, TikTok, OK.ru and Odysee thumbnails. It opens that exact
-  clip. Switch it off from your userscript manager's menu.
+  clip. Switch it off from your userscript manager's menu, or pick **subtle
+  mode** there: just a small icon on videos.
 - 📜 **Works while you scroll.** On TikTok's For You feed and X timelines the
   button takes the clip on screen, briefly outlined.
 - 📱 **Phone-friendly.** A round button you can drag anywhere and a bottom
@@ -84,8 +85,8 @@ bought there shows at once (or tap **Already paid? Refresh**).
 - Each request carries a fixed label, `X-NoAdsDL-Client: userscript`, and
   nothing about you.
 - No analytics, ads or tracking code in the script. It stores only whether you
-  minimized the button, where you dragged it, whether the buttons on videos are
-  on, and a count of saved files.
+  minimized the button, where you dragged it, whether the buttons on videos
+  and subtle mode are on, and a count of saved files.
 - Readable, unminified source (MIT).
 
 ### Good to know

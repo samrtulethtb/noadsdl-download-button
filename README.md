@@ -25,6 +25,12 @@ progress, and the file goes straight to your browser's downloads. Powered by
   Reddit, Instagram and Facebook feeds, TikTok, OK.ru and Odysee thumbnails.
   "NoAdsDL: turn the buttons on videos on/off" in the userscript manager's
   menu hides them.
+- **Subtle mode** (off by default, in the same menu): the button on videos
+  becomes a small icon and the corner button is hidden on pages with a video
+  the icon works on. On other pages (playlist pages, audio, a video that
+  can't be read) and on phones the corner button stays. A playlist link opened
+  as a video (`/watch?...&list=...`) offers that video only; open the playlist's
+  own page to get all of it.
 - **Feeds too**: on TikTok's For You feed and X timelines the URL doesn't
   change while you scroll, so the button takes the clip on screen when you
   click it (it is briefly outlined). Nothing is looked up while you scroll.
@@ -121,7 +127,8 @@ format** and **Didn't start? Get the file again** both start a new job.
 - Requests may carry your normal noadsdl.com cookies (your userscript manager
   decides), which is how an active Supporter session can be recognised. The
   script itself stores no key, cookie or history; only whether you minimized
-  the button, where you dragged it, whether the buttons on videos are on,
+  the button, where you dragged it, whether the buttons on videos
+  and subtle mode are on,
   and a count of saved files for the rating note (once the script has a
   Greasy Fork page: after 3 files, and once more after 15 if you chose "Not
   now"). All keys start with `noadsdl.` (`GM_getValue`/`GM_setValue`).

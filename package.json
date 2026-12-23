@@ -1,6 +1,6 @@
 {
   "name": "noadsdl-download-button",
-  "version": "1.0.2",
+  "version": "1.1.0",
   "private": true,
   "description": "NoAdsDL Video Downloader userscript: in-page MP4/MP3 downloads with real formats and live progress",
   "scripts": {
